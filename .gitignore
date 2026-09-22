@@ -1,0 +1,30 @@
+# Env / secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# DB
+credai.db
+*.sqlite3
+
+# Node / frontend build
+frontend/node_modules/
+frontend/dist/
+
+# Large real dataset (only ever present if you ran download_data.py)
+data/raw/application_train.csv
+data/raw/application_test.csv
+data/raw/bureau.csv
+data/raw/bureau_balance.csv
+data/raw/previous_application.csv
+data/raw/POS_CASH_balance.csv
+data/raw/credit_card_balance.csv
+data/raw/installments_payments.csv
+data/raw/*.zip
+
+# OS
+.DS_Store

@@ -1,0 +1,167 @@
+[
+  {
+    "round_number": 1,
+    "status": "completed",
+    "participating_clients": [
+      "bank_a",
+      "bank_b",
+      "fintech_c"
+    ],
+    "client_reports": {
+      "bank_a": {
+        "local_loss": 0.6886872947196763,
+        "local_accuracy": 0.8047785547785548,
+        "n_samples": 1716
+      },
+      "bank_b": {
+        "local_loss": 0.6450803328393994,
+        "local_accuracy": 0.8289703315881326,
+        "n_samples": 1719
+      },
+      "fintech_c": {
+        "local_loss": 0.7080491436537033,
+        "local_accuracy": 0.8027859237536656,
+        "n_samples": 1364
+      }
+    },
+    "global_metrics": {
+      "accuracy": 0.8334721065778518,
+      "precision": 0.42138364779874216,
+      "recall": 0.8933333333333333,
+      "f1": 0.5726495726495726,
+      "roc_auc": 0.927453219156359
+    }
+  },
+  {
+    "round_number": 2,
+    "status": "completed",
+    "participating_clients": [
+      "bank_a",
+      "bank_b",
+      "fintech_c"
+    ],
+    "client_reports": {
+      "bank_a": {
+        "local_loss": 0.686190903094085,
+        "local_accuracy": 0.8106060606060606,
+        "n_samples": 1716
+      },
+      "bank_b": {
+        "local_loss": 0.642935048667056,
+        "local_accuracy": 0.8295520651541594,
+        "n_samples": 1719
+      },
+      "fintech_c": {
+        "local_loss": 0.7034130212450024,
+        "local_accuracy": 0.8101173020527859,
+        "n_samples": 1364
+      }
+    },
+    "global_metrics": {
+      "accuracy": 0.8417985012489592,
+      "precision": 0.43548387096774194,
+      "recall": 0.9,
+      "f1": 0.5869565217391305,
+      "roc_auc": 0.927592768791627
+    }
+  },
+  {
+    "round_number": 3,
+    "status": "completed",
+    "participating_clients": [
+      "bank_a",
+      "bank_b",
+      "fintech_c"
+    ],
+    "client_reports": {
+      "bank_a": {
+        "local_loss": 0.6845291754469106,
+        "local_accuracy": 0.7983682983682984,
+        "n_samples": 1716
+      },
+      "bank_b": {
+        "local_loss": 0.6437643605319586,
+        "local_accuracy": 0.8272251308900523,
+        "n_samples": 1719
+      },
+      "fintech_c": {
+        "local_loss": 0.7029838396274726,
+        "local_accuracy": 0.8174486803519062,
+        "n_samples": 1364
+      }
+    },
+    "global_metrics": {
+      "accuracy": 0.8401332223147377,
+      "precision": 0.432258064516129,
+      "recall": 0.8933333333333333,
+      "f1": 0.5826086956521739,
+      "roc_auc": 0.9266032350142721
+    }
+  },
+  {
+    "round_number": 4,
+    "status": "completed",
+    "participating_clients": [
+      "bank_a",
+      "bank_b",
+      "fintech_c"
+    ],
+    "client_reports": {
+      "bank_a": {
+        "local_loss": 0.6840027330067342,
+        "local_accuracy": 0.8047785547785548,
+        "n_samples": 1716
+      },
+      "bank_b": {
+        "local_loss": 0.6428056442364966,
+        "local_accuracy": 0.8214077952297848,
+        "n_samples": 1719
+      },
+      "fintech_c": {
+        "local_loss": 0.7030606080698508,
+        "local_accuracy": 0.8262463343108505,
+        "n_samples": 1364
+      }
+    },
+    "global_metrics": {
+      "accuracy": 0.8426311407160699,
+      "precision": 0.4368932038834951,
+      "recall": 0.9,
+      "f1": 0.5882352941176471,
+      "roc_auc": 0.9273517285125278
+    }
+  },
+  {
+    "round_number": 5,
+    "status": "completed",
+    "participating_clients": [
+      "bank_a",
+      "bank_b",
+      "fintech_c"
+    ],
+    "client_reports": {
+      "bank_a": {
+        "local_loss": 0.6854661622142959,
+        "local_accuracy": 0.7948717948717948,
+        "n_samples": 1716
+      },
+      "bank_b": {
+        "local_loss": 0.6422944258959921,
+        "local_accuracy": 0.8272251308900523,
+        "n_samples": 1719
+      },
+      "fintech_c": {
+        "local_loss": 0.7046483141063465,
+        "local_accuracy": 0.8049853372434017,
+        "n_samples": 1364
+      }
+    },
+    "global_metrics": {
+      "accuracy": 0.8334721065778518,
+      "precision": 0.421875,
+      "recall": 0.9,
+      "f1": 0.574468085106383,
+      "roc_auc": 0.9266856961623849
+    }
+  }
+]
