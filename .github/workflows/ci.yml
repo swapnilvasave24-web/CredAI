@@ -33,6 +33,10 @@ jobs:
         run: |
           flake8 backend/app --count --select=E9,F63,F7,F82 --show-source --statistics
 
+      - name: Train baseline model artifacts for CI
+        run: |
+          PYTHONPATH=backend python scripts/train_baseline.py
+
       - name: Run Pytest Suite (Unit, Integration, Platform, Governance)
         env:
           JWT_SECRET_KEY: "c927f8d6a8947610be5c94fa103759a2d815e937b420f18471b02947192847a1"
