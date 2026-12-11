@@ -108,5 +108,82 @@ async def test_credit_score_in_valid_range(client):
         h = await _login_applicant(c)
         for payload in [GOOD_ASSESSMENT, BAD_ASSESSMENT]:
             r = await c.post("/assessments", json=payload, headers=h)
+            assert r.status_code == 200
             score = r.json()["credit_score"]
-            assert 300 <= score <= 900, f"Score {score} out of valid range"
+            assert 300 <= score <= 850, f"Score {score} out of valid range [300, 850]"
+
+
+@pytest.mark.asyncio
+async def test_assessment_timestamps_utc_format_and_ordering(client):
+    async with client as c:
+        h = await _login_applicant(c)
+        r1 = await c.post("/assessments", json=GOOD_ASSESSMENT, headers=h)
+        assert r1.status_code == 200
+        data1 = r1.json()
+        assert "created_at" in data1
+        # Must be UTC ISO8601 ending in Z
+        assert data1["created_at"].endswith("Z") or "+00:00" in data1["created_at"]
+
+        r2 = await c.post("/assessments", json=BAD_ASSESSMENT, headers=h)
+        assert r2.status_code == 200
+        data2 = r2.json()
+
+        # Check history ordering (newest first)
+        h_resp = await c.get("/assessments", headers=h)
+        assert h_resp.status_code == 200
+        history = h_resp.json()
+        assert len(history) >= 2
+        # Index 0 should be data2, index 1 should be data1
+        assert history[0]["id"] == data2["id"]
+        assert history[0]["model_version"] is not None
+        assert 300 <= history[0]["credit_score"] <= 850
+        assert history[0]["created_at"].endswith("Z") or "+00:00" in history[0]["created_at"]
+        assert history[0]["created_at"] >= history[1]["created_at"]
+
+
+@pytest.mark.asyncio
+async def test_applicant_isolation(client):
+    async with client as c:
+        # Create assessment as applicant
+        h1 = await _login_applicant(c)
+        r = await c.post("/assessments", json=GOOD_ASSESSMENT, headers=h1)
+        aid = r.json()["id"]
+
+        # Register a second applicant
+        email2 = "applicant2@test.example.com"
+        reg_r = await c.post("/auth/register", json={
+            "name": "Second Applicant",
+            "email": email2,
+            "password": "Str0ngPass2!",
+        })
+        assert reg_r.status_code == 201
+        h2 = {"Authorization": f"Bearer {reg_r.json()['access_token']}"}
+
+        # Second applicant should not see applicant 1's assessment
+        get_r = await c.get(f"/assessments/{aid}/explanation", headers=h2)
+        assert get_r.status_code in (403, 404)
+
+        # Second applicant history should not contain applicant 1's assessment
+        hist_r = await c.get("/assessments", headers=h2)
+        assert hist_r.status_code == 200
+        hist_ids = [item["id"] for item in hist_r.json()]
+        assert aid not in hist_ids
+
+
+@pytest.mark.asyncio
+async def test_simulate_assessment(client):
+    async with client as c:
+        h = await _login_applicant(c)
+        r = await c.post("/assessments/simulate", json={
+            "monthly_income": 80000,
+            "requested_credit_amount": 150000,
+            "syn_utility_payment_reliability": 0.95,
+        }, headers=h)
+        assert r.status_code == 200
+        body = r.json()
+        assert "simulated_score" in body
+        assert "score_delta" in body
+        assert "insights" in body
+        assert len(body["insights"]) > 0
+
+

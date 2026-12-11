@@ -1,9 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { GitMerge, Clock, CheckCircle2, Cpu } from 'lucide-react';
 import { getFederatedStatus, getFederatedRounds } from '../services/api';
 import { SkeletonCard, SectionHeader } from '../components/UI';
+import FederatedNetworkVisualizer from '../components/FederatedNetworkVisualizer';
 
 export default function FederatedTrainingView() {
+  const qc = useQueryClient();
   const { data: status, isLoading: l1 } = useQuery({ queryKey: ['fed-status'], queryFn: getFederatedStatus });
   const { data: rounds, isLoading: l2 } = useQuery({ queryKey: ['fed-rounds'], queryFn: getFederatedRounds });
 
@@ -14,6 +16,14 @@ export default function FederatedTrainingView() {
       <SectionHeader
         title="Federated Learning Monitor"
         subtitle="Real-time aggregation status across Bank A, Bank B, and FinTech C"
+      />
+
+      {/* Live Animated Federated Network Visualizer */}
+      <FederatedNetworkVisualizer
+        onTrainingComplete={() => {
+          qc.invalidateQueries({ queryKey: ['fed-status'] });
+          qc.invalidateQueries({ queryKey: ['fed-rounds'] });
+        }}
       />
 
       {/* Global Model Status */}
@@ -46,7 +56,9 @@ export default function FederatedTrainingView() {
               <Cpu size={14} className="text-indigo-400" /> Aggregated Performance Metrics
             </p>
             <div className="grid md:grid-cols-4 gap-4">
-              {Object.entries(status.global_metrics).map(([k, v]) => (
+              {Object.entries(status.global_metrics)
+                .filter(([k, v]) => typeof v === 'number' && k !== 'decision_threshold' && k !== 'target_precision')
+                .map(([k, v]) => (
                 <div key={k} className="p-3 rounded-lg border border-white/[0.04] bg-white/[0.01]">
                   <span className="text-xs text-slate-500 block capitalize">{k.replace(/_/g, ' ')}</span>
                   <span className="font-mono font-bold text-slate-200 text-sm">
@@ -86,7 +98,7 @@ export default function FederatedTrainingView() {
               </thead>
               <tbody className="divide-y divide-white/[0.04]">
                 {rounds.map(r => (
-                  <tr key={r.id} className="hover:bg-white/[0.02] transition-colors">
+                  <tr key={r.id ?? r.round_number} className="hover:bg-white/[0.02] transition-colors">
                     <td className="px-4 py-3 font-mono font-bold text-slate-200">#{r.round_number}</td>
                     <td className="px-4 py-3">
                       <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">

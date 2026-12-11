@@ -9,6 +9,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import ApplicantDashboard from './pages/ApplicantDashboard';
 import FinancialAssessment from './pages/FinancialAssessment';
+import UpiInsights from './pages/UpiInsights';
 import CreditResult from './pages/CreditResult';
 import AssessmentHistory from './pages/AssessmentHistory';
 import Profile from './pages/Profile';
@@ -42,6 +43,9 @@ export default function App() {
             <Route path="/assessment" element={
               <ProtectedRoute allow={['APPLICANT']}>{withLayout(<FinancialAssessment />)}</ProtectedRoute>
             } />
+            <Route path="/upi-insights" element={
+              <ProtectedRoute allow={['APPLICANT']}>{withLayout(<UpiInsights />)}</ProtectedRoute>
+            } />
             <Route path="/result/:id" element={
               <ProtectedRoute allow={['APPLICANT']}>{withLayout(<CreditResult />)}</ProtectedRoute>
             } />
@@ -55,9 +59,6 @@ export default function App() {
             {/* Institution */}
             <Route path="/institution" element={
               <ProtectedRoute allow={['INSTITUTION']}>{withLayout(<InstitutionDashboard />)}</ProtectedRoute>
-            } />
-            <Route path="/institution/federated" element={
-              <ProtectedRoute allow={['INSTITUTION']}>{withLayout(<FederatedTrainingView />)}</ProtectedRoute>
             } />
 
             {/* Admin */}

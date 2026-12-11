@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { ClipboardList, ChevronRight, Calendar, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getAssessments } from '../services/api';
-import { ScoreRing, RiskBadge, RecoBadge, SkeletonCard, SectionHeader } from '../components/UI';
+import { ScoreRing, RiskBadge, RecoBadge, SkeletonCard, SectionHeader, formatAssessmentDateTime } from '../components/UI';
+import WhatIfSimulator from '../components/WhatIfSimulator';
 
 export default function ApplicantDashboard() {
   const { user } = useAuth();
@@ -32,6 +33,7 @@ export default function ApplicantDashboard() {
           <SkeletonCard className="h-80 md:col-span-2" />
         </div>
       ) : latest ? (
+        <>
         <div className="grid md:grid-cols-3 gap-6">
           {/* Score card */}
           <div className="card p-6 md:col-span-1 flex flex-col items-center text-center relative overflow-hidden">
@@ -40,7 +42,15 @@ export default function ApplicantDashboard() {
               CredAI Credit Score
             </p>
             <ScoreRing score={latest.credit_score} risk={latest.risk_level} size={150} />
-            <div className="mt-6 space-y-3 w-full border-t border-white/[0.06] pt-5">
+            <div className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400">
+              <Calendar size={13} className="text-slate-500" />
+              <span>{formatAssessmentDateTime(latest.created_at)}</span>
+            </div>
+            <div className="mt-4 space-y-3 w-full border-t border-white/[0.06] pt-4">
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-slate-400">Score Range</span>
+                <span className="font-mono text-slate-200">{latest.credit_score} / 850</span>
+              </div>
               <div className="flex justify-between items-center text-sm">
                 <span className="text-slate-400">Risk Assessment</span>
                 <RiskBadge risk={latest.risk_level} />
@@ -89,8 +99,9 @@ export default function ApplicantDashboard() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-slate-200">Score: {a.credit_score} / 850</p>
-                        <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                          <Calendar size={12} /> {new Date(a.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}
+                        <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+                          <Calendar size={12} className="text-slate-500 shrink-0" />
+                          <span>{formatAssessmentDateTime(a.created_at)}</span>
                         </p>
                       </div>
                     </div>
@@ -105,10 +116,19 @@ export default function ApplicantDashboard() {
 
             <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-500">
               <span>Total assessments: <strong className="text-slate-300">{history?.length ?? 0}</strong></span>
-              <span>Model build: <span className="text-slate-400 font-mono">XGBoost v2.0+SHAP</span></span>
+              <span>Model build: <span className="text-slate-400 font-mono">{latest.model_version || 'xgb-centralized-v2'}</span></span>
             </div>
           </div>
         </div>
+
+        {/* Counterfactual Simulator */}
+        <WhatIfSimulator
+          initialScore={latest.credit_score}
+          initialRisk={latest.risk_level}
+          initialDefaultProb={latest.default_probability}
+          initialRecommendation={latest.recommendation}
+        />
+        </>
       ) : (
         <div className="card p-12 text-center max-w-lg mx-auto">
           <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto mb-4">
@@ -121,11 +141,6 @@ export default function ApplicantDashboard() {
           </Link>
         </div>
       )}
-
-      {/* Footer Disclaimer */}
-      <div className="rounded-xl border border-white/[0.06] bg-slate-900/50 p-4 text-xs text-slate-500 leading-relaxed">
-        <strong className="text-slate-400">Disclaimer:</strong> The CredAI Credit Score is a privacy-preserving synthetic assessment metric for demonstration purposes. Recommendations are computed via automated machine learning models and do not constitute a binding financial agreement.
-      </div>
     </div>
   );
 }

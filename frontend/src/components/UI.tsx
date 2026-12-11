@@ -63,6 +63,26 @@ export function RecoBadge({ rec }: { rec: string }) {
   return <span className="badge-high">Not Eligible</span>;
 }
 
+// ── Date Formatting ────────────────────────────────────────────────────────────
+export function formatAssessmentDateTime(dateStr?: string | null): string {
+  if (!dateStr) return 'Historical record (date unavailable)';
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return 'Historical record (invalid date)';
+  
+  // Format to e.g. "Oct 17, 2026 · 10:35 AM" in user's local timezone
+  const datePart = d.toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+  const timePart = d.toLocaleTimeString(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
+  return `${datePart} · ${timePart}`;
+}
+
 // ── Animated Score Ring ────────────────────────────────────────────────────────
 export function ScoreRing({ score, risk, size = 160 }: { score: number; risk: string; size?: number }) {
   const color =
@@ -73,7 +93,8 @@ export function ScoreRing({ score, risk, size = 160 }: { score: number; risk: st
   const trackColor  = 'rgba(255,255,255,0.06)';
   const R           = 52;
   const circumference = 2 * Math.PI * R;
-  const pct         = ((score - 300) / 600);
+  // Bounded within authoritative range 300 - 850 (span 550)
+  const pct         = Math.max(0, Math.min(1, (score - 300) / 550));
   const offset      = circumference - pct * circumference;
 
   const circleRef = useRef<SVGCircleElement>(null);
@@ -113,12 +134,13 @@ export function ScoreRing({ score, risk, size = 160 }: { score: number; risk: st
       <div className="text-center z-10">
         <div className="text-3xl font-extrabold" style={{ color }}>{score}</div>
         <div className="text-[11px] text-slate-400 font-medium mt-0.5 tracking-wide uppercase">
-          CredAI Score
+          Score (300-850)
         </div>
       </div>
     </div>
   );
 }
+
 
 // ── SHAP Waterfall Chart ───────────────────────────────────────────────────────
 export function ShapChart({ contributors }: { contributors: Array<{
@@ -205,7 +227,7 @@ export function StatCard({ label, value, sub, accent = 'indigo', color }: {
     <div className={`card p-5 border bg-gradient-to-br ${theme} flex flex-col justify-between overflow-hidden min-w-0`}>
       <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">{label}</p>
       <div className="mt-2 flex items-baseline justify-between gap-2">
-        <span className="text-2xl lg:text-3xl font-extrabold tracking-tight truncate max-w-full">
+        <span className={`${typeof value === 'string' && value.length > 6 ? 'text-base lg:text-lg whitespace-nowrap' : 'text-2xl lg:text-3xl'} font-extrabold tracking-tight max-w-full`}>
           {value}
         </span>
       </div>

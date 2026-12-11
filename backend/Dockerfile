@@ -7,19 +7,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-COPY backend/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/requirements.txt backend/requirements.lock ./
+RUN pip install --no-cache-dir -r requirements.lock
 
 COPY backend/ ./backend/
 COPY scripts/ ./scripts/
-COPY data/ ./data/
+COPY data/raw/ ./data/raw/
+COPY data/processed/ ./data/processed/
 COPY models/ ./models/
 
 WORKDIR /app/backend
 ENV PYTHONPATH=/app/backend
 EXPOSE 8000
 
-COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+COPY backend/docker-entrypoint.sh /app/docker-entrypoint.sh
 RUN chmod +x /app/docker-entrypoint.sh
 
 # On first container start: build demo data/models if not already present

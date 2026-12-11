@@ -13,15 +13,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const handleLogout = () => { logout(); navigate('/login'); };
 
   const applicantNav = [
-    { to: '/dashboard',   label: 'Dashboard',       icon: LayoutDashboard },
-    { to: '/assessment',  label: 'New Assessment',   icon: ClipboardList },
-    { to: '/history',     label: 'History',          icon: History },
-    { to: '/profile',     label: 'Profile',          icon: User },
+    { to: '/dashboard',    label: 'Dashboard',      icon: LayoutDashboard },
+    { to: '/assessment',   label: 'New Assessment', icon: ClipboardList },
+    { to: '/upi-insights', label: 'UPI Insights',   icon: Activity },
+    { to: '/history',      label: 'History',        icon: History },
+    { to: '/profile',      label: 'Profile',        icon: User },
   ];
 
   const institutionNav = [
-    { to: '/institution',           label: 'Dashboard',          icon: Building2 },
-    { to: '/institution/federated', label: 'Federated Training', icon: Activity },
+    { to: '/institution', label: 'Dashboard', icon: Building2 },
   ];
 
   const adminNav = [

@@ -1,0 +1,271 @@
+================================================================================
+CREDAI: PRIVACY-PRESERVING FEDERATED CREDIT RISK ASSESSMENT, EXPLAINABLE AI,
+AND GOOGLE PAY UPI ANALYTICS PLATFORM
+COMPREHENSIVE RESEARCH PAPER DOCUMENTATION (SECTIONS 1 – 6)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. INTRODUCTION
+--------------------------------------------------------------------------------
+
+1.1 Background and Motivation
+Traditional credit underwriting relies heavily on centralized credit bureau
+histories and static income declarations. This creates two major challenges:
+(1) thin-file or new-to-credit applicants lack extensive bureau records despite
+having active digital payment histories (such as UPI transactions in India),
+and (2) financial institutions are legally and commercially restricted from
+pooling raw customer datasets into a single centralized repository due to
+privacy regulations (DPDP Act, GDPR) and competitive sensitivity.
+
+Furthermore, naive machine learning credit scoring systems often suffer from
+three critical reliability failures:
+- Unaffordable Loan Approvals: Purely statistical models may assign low
+  default probabilities to extreme loan-to-income requests if similar cases
+  were rare in training data.
+- Misleading Verification Claims: Systems that mark self-declared or
+  document-hashed inputs as "VERIFIED" without external bureau/provider
+  integration create false compliance assurances.
+- Opaque Predictions: Black-box risk scores without per-applicant feature
+  attributions cannot satisfy regulatory adverse-action notice requirements.
+
+1.2 Proposed Solution: CredAI
+CredAI is an end-to-end, privacy-preserving credit intelligence platform that
+integrates:
+1. Calibrated Credit Risk Prediction: An XGBoost classifier paired with a
+   canonical scikit-learn ColumnTransformer preprocessing pipeline, producing
+   default probabilities mapped to a 300-850 CredAI Credit Score.
+2. Hard Financial Affordability & Policy Layer: A deterministic underwriting
+   guardrail that computes proposed EMI from actual requested loan amount,
+   annual interest rate, and loan tenure (months), alongside existing monthly
+   EMI, Debt-to-Income (DTI), EMI-to-Income, and Loan-to-Income (LTI) ratios.
+   Critical affordability failures override ML predictions.
+3. Google Pay UPI Statement Parser & Analytics: A PyMuPDF-based parser that
+   extracts, normalizes, deduplicates, and validates real transactions from
+   multi-page Google Pay PDF statements, powering an interactive 6-KPI +
+   4-chart Recharts dashboard.
+4. SHAP Explainability: Per-assessment TreeExplainer attributions surfaced
+   in the UI and persisted for adverse-action notice generation.
+5. Institution-Level Local Training & Centralized Federated Learning (FedAvg):
+   Each registered institution trains local models on its own isolated CSV
+   dataset. An Admin orchestrator coordinates FedAvg across compatible
+   Logistic Regression models using only weight updates (coef_, intercept_,
+   sample_count)—never raw customer records—followed by global evaluation,
+   approval, and deployment.
+
+1.3 Scope & Scientific Honesty Disclosures
+- Synthetic Training & Evaluation: Model benchmarks and ablation studies
+  are conducted on a synthetic Home Credit-style dataset (n_train=16,000,
+  n_eval=4,000) and clearly labeled as SYNTHETIC.
+- Verification Boundaries: Document SHA-256 hashing establishes file
+  integrity only (DOCUMENT_EXTRACTED, verified=False). Self-declared
+  inputs are labeled SELF_DECLARED. EXTERNALLY_VERIFIED is reserved for
+  authorized external provider integrations.
+- Differential Privacy vs. FedAvg: Non-DP FedAvg and DP-FedAvg (gradient/weight
+  clipping + Gaussian noise + RDP accounting) are evaluated transparently
+  with explicit privacy-utility tradeoffs.
+
+--------------------------------------------------------------------------------
+2. OBJECTIVES
+--------------------------------------------------------------------------------
+1. Build an input-sensitive, reproducible credit risk inference pipeline with
+   end-to-end diagnostic logging and strict Pydantic input validation.
+2. Separate statistical default probability from hard financial affordability
+   policy so unaffordable applications are reliably flagged or rejected.
+3. Implement a reusable, multi-page Google Pay PDF statement parser with
+   Transaction ID deduplication, Indian currency normalization, and
+   reconciled UPI analytics visualizations.
+4. Enforce explicit user consent (consent_granted), consent revocation,
+   applicant data export, and role-based tenant isolation.
+5. Provide institution-isolated local model training (Logistic Regression and
+   XGBoost) with full evaluation metrics (Accuracy, Precision, Recall, F1,
+   ROC-AUC, PR-AUC, Brier Score, Confusion Matrix).
+6. Implement centrally coordinated Federated Learning (FedAvg) with parameter
+   dimension validation, incompatible-model rejection, global model
+   approval governance, and institutional deployment tracking.
+7. Maintain strict test-to-production isolation so automated test suites
+   never mutate production model artifacts or registries.
+
+--------------------------------------------------------------------------------
+3. TECH STACK
+--------------------------------------------------------------------------------
+
+3.1 Backend & API Platform
+- Language & Runtime: Python 3.13
+- Web Framework: FastAPI + Uvicorn (ASGI)
+- Validation & Serialization: Pydantic v2 (strict schema & business-rule
+  validators)
+- ORM & Database: SQLAlchemy 2.x with SQLite (development/testing) and
+  PostgreSQL compatibility
+- PDF Extraction: PyMuPDF (fitz) for selectable text extraction from Google
+  Pay statements
+
+3.2 Machine Learning, Federated Learning & Explainability
+- Preprocessing: scikit-learn ColumnTransformer (StandardScaler for numeric
+  features, OneHotEncoder for categorical features)
+- Models: XGBoost (XGBClassifier), scikit-learn LogisticRegression,
+  RandomForestClassifier, GradientBoostingClassifier
+- Explainability: SHAP (shap.TreeExplainer) for per-instance feature
+  attributions
+- Federated Learning: Custom FedAvg orchestrator (sample-count-weighted
+  parameter averaging) + RDP privacy accountant (privacy.py)
+- Serialization: Joblib for model and preprocessor artifacts
+
+3.3 Security & Authentication
+- Authentication: JWT access tokens + refresh token rotation & revocation
+- Authorization: Role-Based Access Control (APPLICANT, INSTITUTION, ADMIN)
+- Tenant Isolation: Server-side institution_id derivation from authenticated
+  user context; per-institution filesystem isolation
+- Data Protection: Explicit consent enforcement, audit logging, and
+  masking of sensitive account identifiers
+
+3.4 Frontend & User Interface
+- Framework: React 18 + TypeScript + Vite
+- Styling: Tailwind CSS (dark fintech theme with indigo/purple accents)
+- State & Data Fetching: TanStack React Query
+- Visualization: Recharts (bar charts, grouped bar charts, zero-baseline
+  positive/negative cash-flow charts)
+- Icons: Lucide React
+
+3.5 Testing & Build Verification
+- Backend Testing: pytest + pytest-asyncio + isolated in-memory SQLite DBs
+  and temporary artifact directories (tmp_path)
+- Frontend Build: TypeScript compiler (tsc -b) + Vite production bundler
+
+--------------------------------------------------------------------------------
+4. ARCHITECTURE
+--------------------------------------------------------------------------------
+
+4.1 Presentation & Role-Based UI Layer (frontend/src/)
+- Applicant Pages:
+  * FinancialAssessment.tsx: Collects income, requested loan amount, existing
+    EMI, loan tenure (months), annual interest rate (%), bureau history,
+    explicit consent checkbox, and UPI/manual alternative data.
+  * CreditResult.tsx: Displays CredAI Score (300-850), risk rating, default
+    probability, recommendation, affordability breakdown, and SHAP drivers.
+  * AssessmentHistory.tsx: Lists past assessments with delete capability.
+  * UpiInsights.tsx: Displays 6 KPI cards and 4 Recharts visualizations
+    generated strictly from validated Google Pay transactions.
+- Institution Page (InstitutionDashboard.tsx + InstitutionTrainingPanel.tsx):
+  * Applications & Decisions tabs for tenant-scoped underwriting review.
+  * Model Training tab for isolated CSV upload, validation, local training,
+    evaluation metrics, model activation, and deployed global model status.
+- Admin Page (AdminDashboard.tsx + AdminFederatedPanel.tsx):
+  * Platform Overview for user/institution governance and audit logs.
+  * Federated Learning Management tab for institution readiness, participant
+    selection, FedAvg round execution, global evaluation, and Approve/Reject/
+    Publish controls.
+
+4.2 API Gateway & Security Layer (backend/app/api/)
+- auth_routes.py: Registration, login, token refresh, logout.
+- applicant_routes.py: POST /assessments, GET /assessments,
+  DELETE /assessments/{id}, GET /assessments/{id}/explanation,
+  POST /applicant/consent/revoke, data export.
+- upi_routes.py: POST /upi/upload, GET /upi/insights, DELETE /upi/statement.
+- institution_routes.py: Application review, decisions, repayment feedback,
+  and /institution/training/* endpoints (dataset upload, local training,
+  model history, activation, federated status).
+- admin_routes.py: User/institution governance, audit logs, and
+  /admin/federated/* endpoints (institutions overview, rounds, approve,
+  reject, publish).
+
+4.3 Inference, Affordability & Parsing Services (backend/app/services/, ml/)
+- inference_service.py: Thread-safe cached model/explainer loading, canonical
+  feature row construction, diagnostic logging, and SHAP attribution.
+- credit_score.py: compute_proposed_emi(), evaluate_affordability() (using
+  configurable thresholds), probability_to_score(), and build_credit_result().
+- upi_parser.py: Multi-page Google Pay PDF parser with Transaction ID
+  deduplication, Indian currency parsing, and confidence scoring.
+
+4.4 Institution Training & Federated Orchestration Services
+- institution_training_service.py: Validates CSVs against ALL_FEATURES +
+  TARGET, stores artifacts under models/institutions/{institution_id}/,
+  trains Logistic Regression or XGBoost, and extracts FedAvg weight updates
+  only for compatible Logistic Regression models.
+- federated_orchestration_service.py: Collects weight updates, validates
+  weight_dim compatibility, runs sample-count-weighted FedAvg, evaluates
+  the global model, and manages GlobalModelDeployment records.
+
+4.5 Persistence Layer (backend/app/models/entities.py)
+- Core: User, ApplicantProfile, FinancialProfile, CreditAssessment,
+  AssessmentExplanation, AdverseActionNotice, Institution,
+  InstitutionDecision, PlatformAuditLog.
+- Institution & FL: InstitutionDataset, InstitutionLocalModel,
+  FederatedOrchestrationRound, FederatedRoundParticipant,
+  GlobalModelDeployment.
+
+--------------------------------------------------------------------------------
+5. WORKFLOW (END-TO-END & EMPIRICAL PIPELINE RESULTS)
+--------------------------------------------------------------------------------
+
+5.1 Applicant Assessment & Affordability Pipeline
+1. Applicant grants explicit consent and submits financial inputs including
+   loan_tenure_months and annual_interest_rate.
+2. Backend validates inputs via AssessmentRequest, persists FinancialProfile,
+   and transforms features via the saved ColumnTransformer.
+3. XGBoost predicts default probability; TreeExplainer computes SHAP values.
+4. evaluate_affordability() computes proposed EMI, total EMI, DTI,
+   EMI-to-income, and LTI. Critical affordability failures override ML
+   predictions to NOT_ELIGIBLE.
+5. Controlled Sensitivity Results:
+   - Strong Profile (income=150k, ext=0.90, overdue=0.0): prob=0.0083 -> ELIGIBLE
+   - Weak Profile (income=20k, ext=0.10, overdue=0.65): prob=0.7611 -> NOT_ELIGIBLE
+   - High Income + Excessive EMI (prob=0.05, annuity=110k, loan=30L, 24mo,
+     16% APR): Affordability override -> NOT_ELIGIBLE
+
+5.2 Model Comparison (Synthetic Evaluation: n_train=16,000, n_eval=4,000)
+- LogisticRegression: ROC-AUC=0.9095 | PR-AUC=0.6385 | F1=0.4600 | Brier=0.1236
+- RandomForest:       ROC-AUC=0.8824 | PR-AUC=0.5538 | F1=0.4088 | Brier=0.1172
+- GradientBoosting:   ROC-AUC=0.8972 | PR-AUC=0.6077 | F1=0.5665 | Brier=0.0728
+- XGBoost:            ROC-AUC=0.8993 | PR-AUC=0.6156 | F1=0.5803 | Brier=0.0713
+
+5.3 UPI Alternative Feature Ablation (Synthetic Dataset)
+- Traditional Only (18 features): LR PR-AUC=0.6402, ROC-AUC=0.9093 |
+  XGB PR-AUC=0.6156, ROC-AUC=0.8997
+- Alternative Only (6 UPI features): LR PR-AUC=0.1978, ROC-AUC=0.6426 |
+  XGB PR-AUC=0.1950, ROC-AUC=0.6317
+- Combined (24 features): LR PR-AUC=0.6398, ROC-AUC=0.9094 |
+  XGB PR-AUC=0.6156, ROC-AUC=0.8993
+
+5.4 Federated Learning & Differential Privacy Tradeoff (3 Rounds, clip=1.0)
+- noise=0.0 (Non-DP):     ROC-AUC=0.9058 | PR-AUC=0.6237 | F1=0.5909
+- noise=0.5 (eps=22.68):  ROC-AUC=0.8893 | PR-AUC=0.5755 | F1=0.5618
+- noise=1.0 (eps=9.84):   ROC-AUC=0.8455 | PR-AUC=0.4580 | F1=0.4252
+
+5.5 Institution-Level Training & Centralized FedAvg Workflow
+1. Institution A and B upload isolated CSVs and train local models.
+2. Admin selects eligible institutions (Logistic Regression only; XGBoost
+   updates are rejected for FedAvg), runs FedAvg aggregation, reviews global
+   metrics, approves the round, and publishes the global model.
+
+--------------------------------------------------------------------------------
+6. RECOMMENDED FIGURES FOR THE RESEARCH PAPER
+--------------------------------------------------------------------------------
+
+Figure 1: CredAI End-to-End System Architecture
+- Content: Four-layer diagram showing React/Vite Role-Based UI (Applicant,
+  Institution, Admin), FastAPI + RBAC Gateway, ML/SHAP/Affordability/UPI
+  Services, and SQLAlchemy + Isolated Artifact Storage.
+
+Figure 2: Institution-Isolated Local Training & Centralized FedAvg Workflow
+- Content: Sequence diagram illustrating Bank A and Bank B training locally
+  on private CSVs, transmitting only (coef_, intercept_, sample_count) to
+  the Admin FedAvg server, dimension compatibility checks, global evaluation,
+  approval, and deployment.
+
+Figure 3: Model Comparison & Calibration (Synthetic Evaluation, n=4,000)
+- Content: Grouped bar chart comparing ROC-AUC, PR-AUC, F1-score, and Brier
+  Score across LogisticRegression, RandomForest, GradientBoosting, and XGBoost.
+
+Figure 4: Differential Privacy vs. Utility Tradeoff in Federated Learning
+- Content: Dual-axis plot showing ROC-AUC, PR-AUC, and F1-score against
+  noise_multiplier (0.0, 0.5, 1.0) and cumulative epsilon (None, 22.68, 9.84).
+
+Figure 5: Three-Way Feature Ablation Study
+- Content: Bar chart comparing Traditional Only (18 features), Alternative
+  UPI Only (6 features), and Combined (24 features) for LR and XGBoost.
+
+Figure 6: Google Pay UPI Analytics & SHAP Explainability UI
+- Content: Annotated screenshots of the UPI Financial Insights dashboard
+  (6 KPI cards + 4 Recharts charts) and the Credit Result page showing
+  affordability ratios alongside top SHAP positive/risk contributors.
+================================================================================

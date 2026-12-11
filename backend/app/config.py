@@ -18,4 +18,20 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 8
     CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
 
+    # Data pipeline source: "synthetic" (CI/demo) or "homecredit" (real Kaggle tables)
+    DATA_SOURCE: str = os.getenv("DATA_SOURCE", "synthetic")
+
+    # Threshold selection business rules (never optimizes for raw accuracy)
+    THRESHOLD_STRATEGY: str = os.getenv("THRESHOLD_STRATEGY", "precision_floor")  # "precision_floor" | "min_cost"
+    TARGET_PRECISION_FLOOR: float = float(os.getenv("TARGET_PRECISION_FLOOR", "0.50"))
+    COST_FN: float = float(os.getenv("COST_FN", "5.0"))
+    COST_FP: float = float(os.getenv("COST_FP", "1.0"))
+
+    # Hard loan affordability thresholds (never overridden by high credit score)
+    MAX_EMI_TO_INCOME_RATIO: float = float(os.getenv("MAX_EMI_TO_INCOME_RATIO", "0.50"))
+    MAX_DTI_RATIO: float = float(os.getenv("MAX_DTI_RATIO", "0.60"))
+    MAX_LOAN_TO_INCOME_RATIO: float = float(os.getenv("MAX_LOAN_TO_INCOME_RATIO", "60.0"))
+    DEFAULT_ANNUAL_INTEREST_RATE: float = float(os.getenv("DEFAULT_ANNUAL_INTEREST_RATE", "0.14"))
+    DEFAULT_LOAN_TENURE_MONTHS: int = int(os.getenv("DEFAULT_LOAN_TENURE_MONTHS", "36"))
+
 settings = Settings()

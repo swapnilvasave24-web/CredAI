@@ -1,0 +1,2760 @@
+{
+  "filename": "gpay_statement_20260601_20261130.pdf",
+  "uploaded_at": "2026-12-10T16:31:33Z",
+  "source_type": "extracted_upi_statement",
+  "overview": {
+    "total_transactions": 215,
+    "total_received": 94623.0,
+    "total_spent": 55616.04,
+    "avg_transaction_amount": 698.79,
+    "monthly_transaction_count": 35.8,
+    "net_cash_flow": 39006.96,
+    "months_covered": 6
+  },
+  "monthly_series": [
+    {
+      "month": "2026-06",
+      "income": 42000.0,
+      "expenses": 40572.0,
+      "net_cash_flow": 1428.0,
+      "tx_count": 56
+    },
+    {
+      "month": "2026-07",
+      "income": 9179.0,
+      "expenses": 3853.75,
+      "net_cash_flow": 5325.25,
+      "tx_count": 33
+    },
+    {
+      "month": "2026-08",
+      "income": 12113.0,
+      "expenses": 295.0,
+      "net_cash_flow": 11818.0,
+      "tx_count": 21
+    },
+    {
+      "month": "2026-09",
+      "income": 12157.0,
+      "expenses": 1014.1,
+      "net_cash_flow": 11142.9,
+      "tx_count": 19
+    },
+    {
+      "month": "2026-10",
+      "income": 9884.0,
+      "expenses": 5312.89,
+      "net_cash_flow": 4571.11,
+      "tx_count": 26
+    },
+    {
+      "month": "2026-11",
+      "income": 9290.0,
+      "expenses": 4568.3,
+      "net_cash_flow": 4721.7,
+      "tx_count": 60
+    }
+  ],
+  "category_breakdown": [
+    {
+      "category": "Transfers",
+      "amount": 145720.04,
+      "count": 194
+    },
+    {
+      "category": "Food",
+      "amount": 1920.1,
+      "count": 10
+    },
+    {
+      "category": "Shopping",
+      "amount": 1676.0,
+      "count": 9
+    },
+    {
+      "category": "Utilities",
+      "amount": 922.9,
+      "count": 2
+    }
+  ],
+  "daily_spending": [
+    {
+      "date": "2026-06-01",
+      "amount": 200.0
+    },
+    {
+      "date": "2026-06-02",
+      "amount": 164.0
+    },
+    {
+      "date": "2026-06-08",
+      "amount": 395.0
+    },
+    {
+      "date": "2026-06-10",
+      "amount": 20.0
+    },
+    {
+      "date": "2026-06-12",
+      "amount": 70.0
+    },
+    {
+      "date": "2026-06-14",
+      "amount": 300.0
+    },
+    {
+      "date": "2026-06-17",
+      "amount": 60.0
+    },
+    {
+      "date": "2026-06-18",
+      "amount": 780.0
+    },
+    {
+      "date": "2026-06-19",
+      "amount": 672.0
+    },
+    {
+      "date": "2026-06-20",
+      "amount": 100.0
+    },
+    {
+      "date": "2026-06-21",
+      "amount": 430.0
+    },
+    {
+      "date": "2026-06-22",
+      "amount": 345.0
+    },
+    {
+      "date": "2026-06-23",
+      "amount": 35260.0
+    },
+    {
+      "date": "2026-06-24",
+      "amount": 560.0
+    },
+    {
+      "date": "2026-06-25",
+      "amount": 70.0
+    },
+    {
+      "date": "2026-06-26",
+      "amount": 150.0
+    },
+    {
+      "date": "2026-06-27",
+      "amount": 74.0
+    },
+    {
+      "date": "2026-06-29",
+      "amount": 240.0
+    },
+    {
+      "date": "2026-06-30",
+      "amount": 682.0
+    },
+    {
+      "date": "2026-07-02",
+      "amount": 505.0
+    },
+    {
+      "date": "2026-07-03",
+      "amount": 100.0
+    },
+    {
+      "date": "2026-07-04",
+      "amount": 285.0
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 485.0
+    },
+    {
+      "date": "2026-07-06",
+      "amount": 300.0
+    },
+    {
+      "date": "2026-07-08",
+      "amount": 80.0
+    },
+    {
+      "date": "2026-07-12",
+      "amount": 50.0
+    },
+    {
+      "date": "2026-07-13",
+      "amount": 22.0
+    },
+    {
+      "date": "2026-07-14",
+      "amount": 306.0
+    },
+    {
+      "date": "2026-07-16",
+      "amount": 120.0
+    },
+    {
+      "date": "2026-07-22",
+      "amount": 293.0
+    },
+    {
+      "date": "2026-07-24",
+      "amount": 559.0
+    },
+    {
+      "date": "2026-07-26",
+      "amount": 104.0
+    },
+    {
+      "date": "2026-07-29",
+      "amount": 265.0
+    },
+    {
+      "date": "2026-07-31",
+      "amount": 379.75
+    },
+    {
+      "date": "2026-08-04",
+      "amount": 45.0
+    },
+    {
+      "date": "2026-08-07",
+      "amount": 60.0
+    },
+    {
+      "date": "2026-08-26",
+      "amount": 190.0
+    },
+    {
+      "date": "2026-09-03",
+      "amount": 161.0
+    },
+    {
+      "date": "2026-09-07",
+      "amount": 162.0
+    },
+    {
+      "date": "2026-09-17",
+      "amount": 563.0
+    },
+    {
+      "date": "2026-09-27",
+      "amount": 128.1
+    },
+    {
+      "date": "2026-10-03",
+      "amount": 197.0
+    },
+    {
+      "date": "2026-10-08",
+      "amount": 80.0
+    },
+    {
+      "date": "2026-10-10",
+      "amount": 329.0
+    },
+    {
+      "date": "2026-10-11",
+      "amount": 690.0
+    },
+    {
+      "date": "2026-10-13",
+      "amount": 40.0
+    },
+    {
+      "date": "2026-10-19",
+      "amount": 189.0
+    },
+    {
+      "date": "2026-10-26",
+      "amount": 50.0
+    },
+    {
+      "date": "2026-10-30",
+      "amount": 3737.89
+    },
+    {
+      "date": "2026-11-01",
+      "amount": 219.0
+    },
+    {
+      "date": "2026-11-03",
+      "amount": 320.0
+    },
+    {
+      "date": "2026-11-04",
+      "amount": 692.0
+    },
+    {
+      "date": "2026-11-05",
+      "amount": 220.0
+    },
+    {
+      "date": "2026-11-07",
+      "amount": 100.0
+    },
+    {
+      "date": "2026-11-10",
+      "amount": 256.0
+    },
+    {
+      "date": "2026-11-11",
+      "amount": 50.0
+    },
+    {
+      "date": "2026-11-13",
+      "amount": 627.0
+    },
+    {
+      "date": "2026-11-15",
+      "amount": 350.0
+    },
+    {
+      "date": "2026-11-17",
+      "amount": 110.0
+    },
+    {
+      "date": "2026-11-18",
+      "amount": 45.0
+    },
+    {
+      "date": "2026-11-19",
+      "amount": 114.0
+    },
+    {
+      "date": "2026-11-21",
+      "amount": 20.0
+    },
+    {
+      "date": "2026-11-24",
+      "amount": 145.0
+    },
+    {
+      "date": "2026-11-25",
+      "amount": 72.0
+    },
+    {
+      "date": "2026-11-26",
+      "amount": 900.9
+    },
+    {
+      "date": "2026-11-27",
+      "amount": 59.0
+    },
+    {
+      "date": "2026-11-28",
+      "amount": 70.0
+    },
+    {
+      "date": "2026-11-29",
+      "amount": 64.4
+    },
+    {
+      "date": "2026-11-30",
+      "amount": 134.0
+    }
+  ],
+  "type_breakdown": [
+    {
+      "type": "CREDIT",
+      "count": 86,
+      "amount": 94623.0
+    },
+    {
+      "type": "DEBIT",
+      "count": 129,
+      "amount": 55616.04
+    }
+  ],
+  "insights": {
+    "spending_consistency": "Steady monthly spending cadence",
+    "income_regularity": "Inflows observed in 6 of 6 month(s)",
+    "savings_behavior": "Net savings rate of 41.2% over statement period",
+    "utility_payment_patterns": "2 utility bill transaction(s) identified",
+    "transaction_frequency": "35.8 transactions/month average",
+    "cash_flow_stability": "Positive net cash flow"
+  },
+  "transactions": [
+    {
+      "id": "221715987773",
+      "transaction_id": "221715987773",
+      "date": "2026-11-30",
+      "time": "03:27 PM",
+      "description": "Received from MITHLESH KUMAR Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 140.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "633446299778",
+      "transaction_id": "633446299778",
+      "date": "2026-11-30",
+      "time": "03:27 PM",
+      "description": "Paid to EatClub Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 134.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "633373825251",
+      "transaction_id": "633373825251",
+      "date": "2026-11-29",
+      "time": "09:47 PM",
+      "description": "Paid to SHREE G TRADERS Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "633342401689",
+      "transaction_id": "633342401689",
+      "date": "2026-11-29",
+      "time": "07:00 PM",
+      "description": "Paid to JAY SHANKAR ENTERPRISES Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669903179784",
+      "transaction_id": "669903179784",
+      "date": "2026-11-29",
+      "time": "02:16 PM",
+      "description": "Paid to Ram Mahajan Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 22.2,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669957371465",
+      "transaction_id": "669957371465",
+      "date": "2026-11-29",
+      "time": "02:16 PM",
+      "description": "Paid to bhavikesh hedau Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 22.2,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "633221611521",
+      "transaction_id": "633221611521",
+      "date": "2026-11-28",
+      "time": "01:57 AM",
+      "description": "Paid to bhavikesh hedau Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 70.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669722493147",
+      "transaction_id": "669722493147",
+      "date": "2026-11-27",
+      "time": "07:09 PM",
+      "description": "Paid to INNOVATIVE RETAIL CONCEPTS PRIVATE LIMITED Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Shopping",
+      "type": "DEBIT",
+      "amount": 59.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669617600276",
+      "transaction_id": "669617600276",
+      "date": "2026-11-26",
+      "time": "07:18 PM",
+      "description": "Paid to Vi Prepaid Paid by Bank of Baroda 2006",
+      "category": "Utilities",
+      "type": "DEBIT",
+      "amount": 900.9,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "829296461783",
+      "transaction_id": "829296461783",
+      "date": "2026-11-26",
+      "time": "07:17 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669588289122",
+      "transaction_id": "669588289122",
+      "date": "2026-11-25",
+      "time": "08:49 PM",
+      "description": "Paid to Raghs 3 Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 40.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669534267976",
+      "transaction_id": "669534267976",
+      "date": "2026-11-25",
+      "time": "05:21 PM",
+      "description": "Paid to FRUIT CANTEEN Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 32.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632826516482",
+      "transaction_id": "632826516482",
+      "date": "2026-11-24",
+      "time": "09:33 AM",
+      "description": "Received from Mr ADITYA BHARAT SURYAWANSHI Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632887209754",
+      "transaction_id": "632887209754",
+      "date": "2026-11-24",
+      "time": "09:30 AM",
+      "description": "Paid to Mr SURYAWANSHI ADITYA BHARAT Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669474985050",
+      "transaction_id": "669474985050",
+      "date": "2026-11-24",
+      "time": "09:20 AM",
+      "description": "Paid to Mr Ashok Anant Shetye Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669432407825",
+      "transaction_id": "669432407825",
+      "date": "2026-11-24",
+      "time": "09:19 PM",
+      "description": "Paid to YOU COCOA PAREDISE Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 25.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632897279883",
+      "transaction_id": "632897279883",
+      "date": "2026-11-24",
+      "time": "07:30 PM",
+      "description": "Paid to JAY Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "669101066583",
+      "transaction_id": "669101066583",
+      "date": "2026-11-21",
+      "time": "09:03 PM",
+      "description": "Paid to IDREES ANSARI Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 20.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632395671588",
+      "transaction_id": "632395671588",
+      "date": "2026-11-19",
+      "time": "12:59 PM",
+      "description": "Paid to sakshi asolkar Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 92.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632390197288",
+      "transaction_id": "632390197288",
+      "date": "2026-11-19",
+      "time": "04:37 PM",
+      "description": "Paid to Cc COPIERS Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 4.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632348668307",
+      "transaction_id": "632348668307",
+      "date": "2026-11-19",
+      "time": "03:27 PM",
+      "description": "Paid to FRUIT CANTEEN Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632306785426",
+      "transaction_id": "632306785426",
+      "date": "2026-11-19",
+      "time": "02:21 PM",
+      "description": "Paid to Cc COPIERS Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 2.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632310664796",
+      "transaction_id": "632310664796",
+      "date": "2026-11-19",
+      "time": "01:14 PM",
+      "description": "Paid to Paresh Gautamchand Lodha Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 6.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "632213916599",
+      "transaction_id": "632213916599",
+      "date": "2026-11-18",
+      "time": "09:02 PM",
+      "description": "Paid to RICHIE RICH Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 45.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "668736616931",
+      "transaction_id": "668736616931",
+      "date": "2026-11-17",
+      "time": "09:15 PM",
+      "description": "Paid to DILLIP BHANDARI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 110.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631927118475",
+      "transaction_id": "631927118475",
+      "date": "2026-11-15",
+      "time": "11:54 AM",
+      "description": "Paid to SHIVAMRUT ENTERPRISES Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 50.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "319220982232",
+      "transaction_id": "319220982232",
+      "date": "2026-11-15",
+      "time": "11:49 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631944117796",
+      "transaction_id": "631944117796",
+      "date": "2026-11-15",
+      "time": "10:52 AM",
+      "description": "Paid to DILIP BABAN SIRSATH Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 150.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631949497470",
+      "transaction_id": "631949497470",
+      "date": "2026-11-15",
+      "time": "10:51 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 150.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631948997377",
+      "transaction_id": "631948997377",
+      "date": "2026-11-15",
+      "time": "09:37 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631904639833",
+      "transaction_id": "631904639833",
+      "date": "2026-11-15",
+      "time": "03:25 PM",
+      "description": "Paid to BANNAJI FAST FOOD Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 80.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631933447509",
+      "transaction_id": "631933447509",
+      "date": "2026-11-15",
+      "time": "03:19 PM",
+      "description": "Paid to Jay Shree Ram Patanjali HCBL Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 70.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "319114722006",
+      "transaction_id": "319114722006",
+      "date": "2026-11-13",
+      "time": "08:03 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 2000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631746543078",
+      "transaction_id": "631746543078",
+      "date": "2026-11-13",
+      "time": "05:57 PM",
+      "description": "Paid to BURHANI PROVISION Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 26.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631773143290",
+      "transaction_id": "631773143290",
+      "date": "2026-11-13",
+      "time": "05:52 PM",
+      "description": "Paid to SHIVAMRUT ENTERPRISES Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 63.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631758641942",
+      "transaction_id": "631758641942",
+      "date": "2026-11-13",
+      "time": "05:27 PM",
+      "description": "Paid to BURHANI PROVISION Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 20.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631780975796",
+      "transaction_id": "631780975796",
+      "date": "2026-11-13",
+      "time": "05:23 PM",
+      "description": "Paid to BHAGWATI SUPER SHOPEE Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 98.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631762244831",
+      "transaction_id": "631762244831",
+      "date": "2026-11-13",
+      "time": "05:21 PM",
+      "description": "Paid to SHIVAMRUT ENTERPRISES Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 315.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "225466935021",
+      "transaction_id": "225466935021",
+      "date": "2026-11-13",
+      "time": "05:14 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631755535574",
+      "transaction_id": "631755535574",
+      "date": "2026-11-13",
+      "time": "02:10 PM",
+      "description": "Paid to DEVIKISHAN KHUSHAL SHARMA Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 105.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631562944453",
+      "transaction_id": "631562944453",
+      "date": "2026-11-11",
+      "time": "09:06 PM",
+      "description": "Paid to MAHADEV ICECREAM PARLOUR AND DAIRY PARLOUR Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 50.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631465483954",
+      "transaction_id": "631465483954",
+      "date": "2026-11-10",
+      "time": "12:13 PM",
+      "description": "Paid to Amazon Pay on Delivery Paid by Bank of Baroda 2006",
+      "category": "Shopping",
+      "type": "DEBIT",
+      "amount": 256.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "631411926356",
+      "transaction_id": "631411926356",
+      "date": "2026-11-10",
+      "time": "11:40 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "667726673260",
+      "transaction_id": "667726673260",
+      "date": "2026-11-07",
+      "time": "05:23 PM",
+      "description": "Paid to CHETAN MADHUKAR GURAV Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "219971600254",
+      "transaction_id": "219971600254",
+      "date": "2026-11-07",
+      "time": "05:13 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 200.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "219842995633",
+      "transaction_id": "219842995633",
+      "date": "2026-11-06",
+      "time": "09:51 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "630986034599",
+      "transaction_id": "630986034599",
+      "date": "2026-11-05",
+      "time": "10:39 AM",
+      "description": "Paid to Jay kheteshwar sweets Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 90.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "489313171103",
+      "transaction_id": "489313171103",
+      "date": "2026-11-05",
+      "time": "06:51 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "630984802518",
+      "transaction_id": "630984802518",
+      "date": "2026-11-05",
+      "time": "01:18 AM",
+      "description": "Paid to Dhanshree chikii stoll Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 70.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "630912003332",
+      "transaction_id": "630912003332",
+      "date": "2026-11-05",
+      "time": "01:15 AM",
+      "description": "Paid to Dhanshri snacks center Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "667458194595",
+      "transaction_id": "667458194595",
+      "date": "2026-11-04",
+      "time": "11:49 AM",
+      "description": "Received from Mr CHIRAG SANDEEP MADAN Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617433609674",
+      "transaction_id": "617433609674",
+      "date": "2026-11-04",
+      "time": "10:25 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "667458872668",
+      "transaction_id": "667458872668",
+      "date": "2026-11-04",
+      "time": "06:33 PM",
+      "description": "Paid to Vishal sonawane Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 85.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "667450778546",
+      "transaction_id": "667450778546",
+      "date": "2026-11-04",
+      "time": "04:28 PM",
+      "description": "Paid to MAYUR MEDICAL AND GENERAL STORE Paid by Bank of Baroda 2006",
+      "category": "Shopping",
+      "type": "DEBIT",
+      "amount": 180.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "667425363072",
+      "transaction_id": "667425363072",
+      "date": "2026-11-04",
+      "time": "04:25 PM",
+      "description": "Paid to MR DIY Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 372.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "667415944479",
+      "transaction_id": "667415944479",
+      "date": "2026-11-04",
+      "time": "04:08 PM",
+      "description": "Paid to Rathod_Medico_Point_ Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 55.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "630745273094",
+      "transaction_id": "630745273094",
+      "date": "2026-11-03",
+      "time": "08:55 PM",
+      "description": "Paid to M S AMRITSARI DHABA Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 240.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "630702662531",
+      "transaction_id": "630702662531",
+      "date": "2026-11-03",
+      "time": "06:30 PM",
+      "description": "Paid to VEDANT SANJAY VAYDESHKAR Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 80.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "219569067977",
+      "transaction_id": "219569067977",
+      "date": "2026-11-02",
+      "time": "08:15 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "630584505809",
+      "transaction_id": "630584505809",
+      "date": "2026-11-01",
+      "time": "07:45 PM",
+      "description": "Paid to EatClub Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 219.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "666943970298",
+      "transaction_id": "666943970298",
+      "date": "2026-10-30",
+      "time": "05:38 PM",
+      "description": "Paid to MakeMyTrip Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 3737.89,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "318027686162",
+      "transaction_id": "318027686162",
+      "date": "2026-10-30",
+      "time": "05:08 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 2500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "801872153036",
+      "transaction_id": "801872153036",
+      "date": "2026-10-30",
+      "time": "05:05 PM",
+      "description": "Received from Google Pay rewards Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 2.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "214837357663",
+      "transaction_id": "214837357663",
+      "date": "2026-10-27",
+      "time": "09:48 PM",
+      "description": "Received from NISHA NAVNATH UGHADE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 40.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "666511006479",
+      "transaction_id": "666511006479",
+      "date": "2026-10-26",
+      "time": "10:56 PM",
+      "description": "Received from Yash Godwani Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 15.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "666534064756",
+      "transaction_id": "666534064756",
+      "date": "2026-10-26",
+      "time": "10:07 PM",
+      "description": "Paid to Dhanalaxmi super market Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 50.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "241747254551",
+      "transaction_id": "241747254551",
+      "date": "2026-10-22",
+      "time": "10:29 PM",
+      "description": "Received from Rutuja Gajanan Ugalmugle Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 17.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "629456944901",
+      "transaction_id": "629456944901",
+      "date": "2026-10-21",
+      "time": "07:03 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "629208021409",
+      "transaction_id": "629208021409",
+      "date": "2026-10-19",
+      "time": "08:33 PM",
+      "description": "Paid to SHASHIKANT J JADHA Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 64.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "072084867263",
+      "transaction_id": "072084867263",
+      "date": "2026-10-19",
+      "time": "05:54 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "665875483174",
+      "transaction_id": "665875483174",
+      "date": "2026-10-19",
+      "time": "02:52 PM",
+      "description": "Paid to EatClub Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 125.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "353524366912",
+      "transaction_id": "353524366912",
+      "date": "2026-10-19",
+      "time": "01:59 PM",
+      "description": "Received from Mr ADITYA BHARAT SURYAWANSHI Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 55.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "567983229893",
+      "transaction_id": "567983229893",
+      "date": "2026-10-17",
+      "time": "06:59 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 3000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "213221521422",
+      "transaction_id": "213221521422",
+      "date": "2026-10-15",
+      "time": "09:32 PM",
+      "description": "Received from Mr SURYAWANSHI ADITYA BHARAT Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 25.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "665267464818",
+      "transaction_id": "665267464818",
+      "date": "2026-10-13",
+      "time": "05:18 PM",
+      "description": "Paid to Mr Ashok Anant Shetye Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 40.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "665061681582",
+      "transaction_id": "665061681582",
+      "date": "2026-10-11",
+      "time": "08:17 PM",
+      "description": "Paid to ISKCON GIFTS EDC Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 8.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "665087966385",
+      "transaction_id": "665087966385",
+      "date": "2026-10-11",
+      "time": "08:16 PM",
+      "description": "Paid to ISKCON GIFTS EDC Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 682.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "628395707988",
+      "transaction_id": "628395707988",
+      "date": "2026-10-10",
+      "time": "11:43 AM",
+      "description": "Paid to Flipkart Internet Pvt Ltd Paid by Bank of Baroda 2006",
+      "category": "Shopping",
+      "type": "DEBIT",
+      "amount": 329.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "268147702840",
+      "transaction_id": "268147702840",
+      "date": "2026-10-10",
+      "time": "07:39 PM",
+      "description": "Received from Rutuja Gajanan Ugalmugle Paid to Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 55.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "628154763297",
+      "transaction_id": "628154763297",
+      "date": "2026-10-08",
+      "time": "09:13 PM",
+      "description": "Paid to Rathod_Medico_Point_ Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 80.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "615522945414",
+      "transaction_id": "615522945414",
+      "date": "2026-10-07",
+      "time": "12:10 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "220551415150",
+      "transaction_id": "220551415150",
+      "date": "2026-10-06",
+      "time": "10:05 PM",
+      "description": "Received from Mr SURYAWANSHI ADITYA BHARAT Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "664300539998",
+      "transaction_id": "664300539998",
+      "date": "2026-10-04",
+      "time": "09:21 PM",
+      "description": "Received from RAGHAV KUMAR Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 95.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "627653651919",
+      "transaction_id": "627653651919",
+      "date": "2026-10-03",
+      "time": "11:46 AM",
+      "description": "Paid to Flipkart Payments Paid by Bank of Baroda 2006",
+      "category": "Shopping",
+      "type": "DEBIT",
+      "amount": 197.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "217132412384",
+      "transaction_id": "217132412384",
+      "date": "2026-10-03",
+      "time": "11:31 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "130234412745",
+      "transaction_id": "130234412745",
+      "date": "2026-10-01",
+      "time": "01:02 PM",
+      "description": "Received from NISHA NAVNATH UGHADE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 70.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "879892043323",
+      "transaction_id": "879892043323",
+      "date": "2026-09-29",
+      "time": "08:40 PM",
+      "description": "Received from Madhuri Vivek Potdar Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 226.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "730518436740",
+      "transaction_id": "730518436740",
+      "date": "2026-09-27",
+      "time": "10:41 PM",
+      "description": "Received from SANGEETA SATISH VASAVE Paid to Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "663609814612",
+      "transaction_id": "663609814612",
+      "date": "2026-09-27",
+      "time": "09:22 PM",
+      "description": "Paid to Jubilant Foodworks Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 128.1,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "841852356706",
+      "transaction_id": "841852356706",
+      "date": "2026-09-27",
+      "time": "09:18 PM",
+      "description": "Received from Mr ADITYA BHARAT SURYAWANSHI Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 140.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "626370502816",
+      "transaction_id": "626370502816",
+      "date": "2026-09-20",
+      "time": "04:13 PM",
+      "description": "Received from Anand Bansode Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "289620174120",
+      "transaction_id": "289620174120",
+      "date": "2026-09-17",
+      "time": "07:31 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "626046386004",
+      "transaction_id": "626046386004",
+      "date": "2026-09-17",
+      "time": "04:28 PM",
+      "description": "Paid to VAIBHAV KISHOR HONE Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "684642916087",
+      "transaction_id": "684642916087",
+      "date": "2026-09-17",
+      "time": "04:26 PM",
+      "description": "Received from Madhuri Vivek Potdar Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "626023678413",
+      "transaction_id": "626023678413",
+      "date": "2026-09-17",
+      "time": "01:43 PM",
+      "description": "Paid to Himani Yeole Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 63.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "215784202128",
+      "transaction_id": "215784202128",
+      "date": "2026-09-16",
+      "time": "06:22 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "314656785203",
+      "transaction_id": "314656785203",
+      "date": "2026-09-14",
+      "time": "11:03 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1600.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "712371809663",
+      "transaction_id": "712371809663",
+      "date": "2026-09-14",
+      "time": "04:01 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "215178409505",
+      "transaction_id": "215178409505",
+      "date": "2026-09-08",
+      "time": "06:27 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "625072442121",
+      "transaction_id": "625072442121",
+      "date": "2026-09-07",
+      "time": "02:55 PM",
+      "description": "Paid to Himani Yeole Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 162.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "314057900864",
+      "transaction_id": "314057900864",
+      "date": "2026-09-06",
+      "time": "01:58 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "313924702483",
+      "transaction_id": "313924702483",
+      "date": "2026-09-04",
+      "time": "05:20 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "365626267644",
+      "transaction_id": "365626267644",
+      "date": "2026-09-03",
+      "time": "06:57 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "624659740998",
+      "transaction_id": "624659740998",
+      "date": "2026-09-03",
+      "time": "06:05 PM",
+      "description": "Paid to Zepto Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 161.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "661105627190",
+      "transaction_id": "661105627190",
+      "date": "2026-09-02",
+      "time": "07:51 PM",
+      "description": "Received from Flipkart Payments Paid to Bank of Baroda 2006",
+      "category": "Shopping",
+      "type": "CREDIT",
+      "amount": 181.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "143827960196",
+      "transaction_id": "143827960196",
+      "date": "2026-08-31",
+      "time": "02:38 PM",
+      "description": "Received from NISHANAVNATHUGHADE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 40.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "730777731586",
+      "transaction_id": "730777731586",
+      "date": "2026-08-28",
+      "time": "12:29 PM",
+      "description": "Received from Mr ADITYA BHARAT SURYAWANSHI Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 65.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "623858990398",
+      "transaction_id": "623858990398",
+      "date": "2026-08-26",
+      "time": "11:37 PM",
+      "description": "Paid to Flipkart Payments Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Shopping",
+      "type": "DEBIT",
+      "amount": 190.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "623871112263",
+      "transaction_id": "623871112263",
+      "date": "2026-08-26",
+      "time": "08:56 PM",
+      "description": "Received from Tushar sonar Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "612836016470",
+      "transaction_id": "612836016470",
+      "date": "2026-08-25",
+      "time": "01:13 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 2000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "213891701063",
+      "transaction_id": "213891701063",
+      "date": "2026-08-23",
+      "time": "12:44 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "213801924152",
+      "transaction_id": "213801924152",
+      "date": "2026-08-22",
+      "time": "10:13 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 350.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "312979086242",
+      "transaction_id": "312979086242",
+      "date": "2026-08-22",
+      "time": "09:17 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1200.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "448137862859",
+      "transaction_id": "448137862859",
+      "date": "2026-08-22",
+      "time": "05:17 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "398881683861",
+      "transaction_id": "398881683861",
+      "date": "2026-08-22",
+      "time": "05:13 PM",
+      "description": "Received from NIRMALA VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1400.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "213569997964",
+      "transaction_id": "213569997964",
+      "date": "2026-08-19",
+      "time": "11:39 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "420905561723",
+      "transaction_id": "420905561723",
+      "date": "2026-08-14",
+      "time": "06:19 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "622616432318",
+      "transaction_id": "622616432318",
+      "date": "2026-08-14",
+      "time": "04:42 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "312358902223",
+      "transaction_id": "312358902223",
+      "date": "2026-08-13",
+      "time": "12:15 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "471639881022",
+      "transaction_id": "471639881022",
+      "date": "2026-08-13",
+      "time": "09:53 PM",
+      "description": "Received from Mr ADITYA BHARAT SURYAWANSHI Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 70.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "460438328180",
+      "transaction_id": "460438328180",
+      "date": "2026-08-13",
+      "time": "05:04 PM",
+      "description": "Received from Mr ADITYA BHARAT SURYAWANSHI Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 200.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "821960611920",
+      "transaction_id": "821960611920",
+      "date": "2026-08-11",
+      "time": "12:48 AM",
+      "description": "Received from Mr ADITYA BHARAT SURYAWANSHI Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 78.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "611939487141",
+      "transaction_id": "611939487141",
+      "date": "2026-08-10",
+      "time": "06:32 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "621948558988",
+      "transaction_id": "621948558988",
+      "date": "2026-08-07",
+      "time": "04:02 PM",
+      "description": "Paid to Cc COPIERS Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "658265793791",
+      "transaction_id": "658265793791",
+      "date": "2026-08-04",
+      "time": "09:15 PM",
+      "description": "Paid to RICHIE RICH Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 45.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "247532055927",
+      "transaction_id": "247532055927",
+      "date": "2026-08-02",
+      "time": "07:43 PM",
+      "description": "Received from Rutuja Gajanan Ugalmugle Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 110.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "657825727519",
+      "transaction_id": "657825727519",
+      "date": "2026-07-31",
+      "time": "12:17 PM",
+      "description": "Paid to AMIT VIT CANTEEN. Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 115.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "657831224615",
+      "transaction_id": "657831224615",
+      "date": "2026-07-31",
+      "time": "10:48 AM",
+      "description": "Paid to Himani Yeole Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 95.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "657853920914",
+      "transaction_id": "657853920914",
+      "date": "2026-07-31",
+      "time": "10:47 AM",
+      "description": "Paid to Himani Yeole Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 169.75,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "657613057482",
+      "transaction_id": "657613057482",
+      "date": "2026-07-29",
+      "time": "04:06 PM",
+      "description": "Paid to Zepto Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 265.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "482188831129",
+      "transaction_id": "482188831129",
+      "date": "2026-07-29",
+      "time": "03:49 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "620764331433",
+      "transaction_id": "620764331433",
+      "date": "2026-07-26",
+      "time": "03:26 PM",
+      "description": "Paid to EatClub Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 104.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "620539271453",
+      "transaction_id": "620539271453",
+      "date": "2026-07-24",
+      "time": "10:47 PM",
+      "description": "Paid to Streetkick Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 559.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "844798237462",
+      "transaction_id": "844798237462",
+      "date": "2026-07-24",
+      "time": "04:53 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "620309128525",
+      "transaction_id": "620309128525",
+      "date": "2026-07-22",
+      "time": "04:58 PM",
+      "description": "Paid to Zepto Marketplace Pr Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 293.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "310691399206",
+      "transaction_id": "310691399206",
+      "date": "2026-07-19",
+      "time": "09:50 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "746419281343",
+      "transaction_id": "746419281343",
+      "date": "2026-07-17",
+      "time": "11:23 AM",
+      "description": "Received from RAJ RAVINDRA DEORE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 29.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "656363903908",
+      "transaction_id": "656363903908",
+      "date": "2026-07-16",
+      "time": "09:07 PM",
+      "description": "Paid to Smart Healthcare Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Shopping",
+      "type": "DEBIT",
+      "amount": 120.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "656281193507",
+      "transaction_id": "656281193507",
+      "date": "2026-07-15",
+      "time": "10:34 PM",
+      "description": "Received from Aashka sv Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 190.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "619525774040",
+      "transaction_id": "619525774040",
+      "date": "2026-07-14",
+      "time": "10:23 PM",
+      "description": "Paid to REGAL STATIONERS Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 50.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "619516760730",
+      "transaction_id": "619516760730",
+      "date": "2026-07-14",
+      "time": "09:01 PM",
+      "description": "Paid to SHIVAGNI TUPE Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 38.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "619529912171",
+      "transaction_id": "619529912171",
+      "date": "2026-07-14",
+      "time": "04:52 PM",
+      "description": "Paid to Zepto Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 218.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "656027810298",
+      "transaction_id": "656027810298",
+      "date": "2026-07-13",
+      "time": "02:54 PM",
+      "description": "Paid to Airtel Prepaid Paid by Bank of Baroda 2006",
+      "category": "Utilities",
+      "type": "DEBIT",
+      "amount": 22.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "619370256045",
+      "transaction_id": "619370256045",
+      "date": "2026-07-12",
+      "time": "09:53 PM",
+      "description": "Paid to Rathod_Medico_Point_ Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 50.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "619008796439",
+      "transaction_id": "619008796439",
+      "date": "2026-07-09",
+      "time": "06:31 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "619032243178",
+      "transaction_id": "619032243178",
+      "date": "2026-07-09",
+      "time": "05:34 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "655550060958",
+      "transaction_id": "655550060958",
+      "date": "2026-07-08",
+      "time": "09:34 PM",
+      "description": "Paid to RIchie Rich Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 80.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "655312441117",
+      "transaction_id": "655312441117",
+      "date": "2026-07-06",
+      "time": "09:38 PM",
+      "description": "Paid to Niraj Dipak Pardeshi Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 300.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "655200979200",
+      "transaction_id": "655200979200",
+      "date": "2026-07-05",
+      "time": "10:40 AM",
+      "description": "Paid to JAIN SUPER SHOPEE Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 430.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "210035470862",
+      "transaction_id": "210035470862",
+      "date": "2026-07-05",
+      "time": "10:39 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 200.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "309786728041",
+      "transaction_id": "309786728041",
+      "date": "2026-07-05",
+      "time": "09:01 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618678361234",
+      "transaction_id": "618678361234",
+      "date": "2026-07-05",
+      "time": "05:54 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "655230193717",
+      "transaction_id": "655230193717",
+      "date": "2026-07-05",
+      "time": "01:53 PM",
+      "description": "Paid to SHIVAMRUT ENTERPRISES Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 55.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "655192424850",
+      "transaction_id": "655192424850",
+      "date": "2026-07-04",
+      "time": "07:00 PM",
+      "description": "Paid to BANNAJI FAST FOOD Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 185.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "655172534622",
+      "transaction_id": "655172534622",
+      "date": "2026-07-04",
+      "time": "05:53 PM",
+      "description": "Paid to Indian Oil Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618482134174",
+      "transaction_id": "618482134174",
+      "date": "2026-07-03",
+      "time": "06:20 PM",
+      "description": "Paid to GURUKRUPA MOBILE AND ACCESSORIES Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654944872328",
+      "transaction_id": "654944872328",
+      "date": "2026-07-02",
+      "time": "09:12 PM",
+      "description": "Paid to JAGDISH VIJAYSING WAGH Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 505.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "309650112365",
+      "transaction_id": "309650112365",
+      "date": "2026-07-02",
+      "time": "09:11 PM",
+      "description": "Received from Pratik Anil Indis Paid to Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 260.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618241877986",
+      "transaction_id": "618241877986",
+      "date": "2026-07-01",
+      "time": "06:27 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618100687894",
+      "transaction_id": "618100687894",
+      "date": "2026-06-30",
+      "time": "10:55 AM",
+      "description": "Paid to SACHIN MAHESH WANI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 123.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654719848528",
+      "transaction_id": "654719848528",
+      "date": "2026-06-30",
+      "time": "09:08 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654744543228",
+      "transaction_id": "654744543228",
+      "date": "2026-06-30",
+      "time": "09:02 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654791222355",
+      "transaction_id": "654791222355",
+      "date": "2026-06-30",
+      "time": "06:22 PM",
+      "description": "Paid to SHIVAMRUT ENTERPRISES Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 88.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654783833446",
+      "transaction_id": "654783833446",
+      "date": "2026-06-30",
+      "time": "06:02 PM",
+      "description": "Paid to Mr MAHESH VILAS MAGARE1 Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 250.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654732623265",
+      "transaction_id": "654732623265",
+      "date": "2026-06-30",
+      "time": "05:58 PM",
+      "description": "Paid to ABSSSG KENDRA Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 101.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618082506643",
+      "transaction_id": "618082506643",
+      "date": "2026-06-29",
+      "time": "11:52 AM",
+      "description": "Paid to KAILAS BHASKAR RANE Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618020867789",
+      "transaction_id": "618020867789",
+      "date": "2026-06-29",
+      "time": "10:38 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618027950742",
+      "transaction_id": "618027950742",
+      "date": "2026-06-29",
+      "time": "07:13 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 30.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618010455365",
+      "transaction_id": "618010455365",
+      "date": "2026-06-29",
+      "time": "06:57 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "618001925842",
+      "transaction_id": "618001925842",
+      "date": "2026-06-29",
+      "time": "02:34 PM",
+      "description": "Paid to JAIN SUPER SHOPEE Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 90.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617828143228",
+      "transaction_id": "617828143228",
+      "date": "2026-06-27",
+      "time": "11:24 AM",
+      "description": "Paid to SACHIN MAHESH WANI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617816530378",
+      "transaction_id": "617816530378",
+      "date": "2026-06-27",
+      "time": "11:24 AM",
+      "description": "Paid to SACHIN MAHESH WANI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 14.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654334867219",
+      "transaction_id": "654334867219",
+      "date": "2026-06-26",
+      "time": "05:58 PM",
+      "description": "Paid to Indian Oil Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 150.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654223129156",
+      "transaction_id": "654223129156",
+      "date": "2026-06-25",
+      "time": "09:15 PM",
+      "description": "Paid to JEEVAN LAL Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654293423041",
+      "transaction_id": "654293423041",
+      "date": "2026-06-25",
+      "time": "07:23 PM",
+      "description": "Paid to HTI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654110788172",
+      "transaction_id": "654110788172",
+      "date": "2026-06-24",
+      "time": "04:15 PM",
+      "description": "Paid to Wings Cafeteria Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 560.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "309140698398",
+      "transaction_id": "309140698398",
+      "date": "2026-06-24",
+      "time": "04:10 PM",
+      "description": "Received from Pratik Anil Indis Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617588447930",
+      "transaction_id": "617588447930",
+      "date": "2026-06-24",
+      "time": "01:54 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654027243466",
+      "transaction_id": "654027243466",
+      "date": "2026-06-23",
+      "time": "06:36 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654017643405",
+      "transaction_id": "654017643405",
+      "date": "2026-06-23",
+      "time": "04:57 PM",
+      "description": "Paid to Indian Oil Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 200.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "654051122821",
+      "transaction_id": "654051122821",
+      "date": "2026-06-23",
+      "time": "02:30 PM",
+      "description": "Paid to STARLINE TECHNOLOGIES Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 35000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "152885112700",
+      "transaction_id": "152885112700",
+      "date": "2026-06-23",
+      "time": "02:16 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 35000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617328510300",
+      "transaction_id": "617328510300",
+      "date": "2026-06-22",
+      "time": "12:05 PM",
+      "description": "Paid to LAXMIKANT GHANSHYAM CHAUDHARI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 200.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617389801033",
+      "transaction_id": "617389801033",
+      "date": "2026-06-22",
+      "time": "10:15 AM",
+      "description": "Paid to GOVIND SATYANARAYAN SHARMA Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 15.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617313811892",
+      "transaction_id": "617313811892",
+      "date": "2026-06-22",
+      "time": "10:06 AM",
+      "description": "Paid to MANGALASHYAM HOSPITAL Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "209039743717",
+      "transaction_id": "209039743717",
+      "date": "2026-06-22",
+      "time": "09:50 AM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617341363230",
+      "transaction_id": "617341363230",
+      "date": "2026-06-22",
+      "time": "08:19 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 30.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653834339142",
+      "transaction_id": "653834339142",
+      "date": "2026-06-21",
+      "time": "11:59 AM",
+      "description": "Paid to SHARIF TAMIJ BAGWAN Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 160.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653889091263",
+      "transaction_id": "653889091263",
+      "date": "2026-06-21",
+      "time": "09:45 PM",
+      "description": "Paid to MANILAL PATIL Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 40.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653845488828",
+      "transaction_id": "653845488828",
+      "date": "2026-06-21",
+      "time": "07:56 PM",
+      "description": "Paid to HOTEL SHRIJI KATHIYAADI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 220.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653870268282",
+      "transaction_id": "653870268282",
+      "date": "2026-06-21",
+      "time": "06:30 PM",
+      "description": "Paid to HTI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "617138095059",
+      "transaction_id": "617138095059",
+      "date": "2026-06-20",
+      "time": "07:06 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 100.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653653490735",
+      "transaction_id": "653653490735",
+      "date": "2026-06-19",
+      "time": "09:26 PM",
+      "description": "Paid to MANILAL PATIL Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 40.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653674058064",
+      "transaction_id": "653674058064",
+      "date": "2026-06-19",
+      "time": "06:26 PM",
+      "description": "Paid to BANNAJI FAST FOOD Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 20.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653605335421",
+      "transaction_id": "653605335421",
+      "date": "2026-06-19",
+      "time": "05:44 PM",
+      "description": "Paid to JAIN SUPER SHOPEE Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 592.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653666946570",
+      "transaction_id": "653666946570",
+      "date": "2026-06-19",
+      "time": "02:22 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 20.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "616957834364",
+      "transaction_id": "616957834364",
+      "date": "2026-06-18",
+      "time": "12:48 PM",
+      "description": "Paid to BHAGWATI SUPER SHOPEE Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 30.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "616917974794",
+      "transaction_id": "616917974794",
+      "date": "2026-06-18",
+      "time": "06:20 PM",
+      "description": "Paid to BHAGWATI DAIRY PARLAR Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 750.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "638946681594",
+      "transaction_id": "638946681594",
+      "date": "2026-06-18",
+      "time": "06:19 PM",
+      "description": "Received from VASAVE SUNANDA VESTA Paid to Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "616855000528",
+      "transaction_id": "616855000528",
+      "date": "2026-06-17",
+      "time": "10:00 PM",
+      "description": "Paid to MANILAL PATIL Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 40.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "308221798528",
+      "transaction_id": "308221798528",
+      "date": "2026-06-17",
+      "time": "09:11 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653491270183",
+      "transaction_id": "653491270183",
+      "date": "2026-06-17",
+      "time": "06:24 PM",
+      "description": "Paid to HTI Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 20.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "616550841041",
+      "transaction_id": "616550841041",
+      "date": "2026-06-14",
+      "time": "11:37 AM",
+      "description": "Paid to BHAGWATI DAIRY PARLAR Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 260.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "653138709073",
+      "transaction_id": "653138709073",
+      "date": "2026-06-14",
+      "time": "10:00 PM",
+      "description": "Paid to MANILAL PATIL Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 40.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "616427097314",
+      "transaction_id": "616427097314",
+      "date": "2026-06-13",
+      "time": "04:18 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 500.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "616363337093",
+      "transaction_id": "616363337093",
+      "date": "2026-06-12",
+      "time": "11:16 AM",
+      "description": "Paid to BANNAJI FAST FOOD Paid by Bank of Baroda 2006",
+      "category": "Food",
+      "type": "DEBIT",
+      "amount": 10.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "616388591948",
+      "transaction_id": "616388591948",
+      "date": "2026-06-12",
+      "time": "08:26 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "616181015160",
+      "transaction_id": "616181015160",
+      "date": "2026-06-10",
+      "time": "08:02 AM",
+      "description": "Paid to BURHANI PROVISION Paid by Bank of Baroda 2006 Transaction statement",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 20.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "615977736296",
+      "transaction_id": "615977736296",
+      "date": "2026-06-08",
+      "time": "12:21 PM",
+      "description": "Paid to Bannaji Sweets Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 60.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "615997679132",
+      "transaction_id": "615997679132",
+      "date": "2026-06-08",
+      "time": "05:28 PM",
+      "description": "Paid to BHAGWATI DAIRY PARLAR Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 335.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "207679722486",
+      "transaction_id": "207679722486",
+      "date": "2026-06-04",
+      "time": "06:37 PM",
+      "description": "Received from SATISH VESTA VASAVE Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 1000.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "615373496201",
+      "transaction_id": "615373496201",
+      "date": "2026-06-02",
+      "time": "11:48 AM",
+      "description": "Paid to Amazon Pay on Delivery Paid by Bank of Baroda 2006",
+      "category": "Shopping",
+      "type": "DEBIT",
+      "amount": 164.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "615380947141",
+      "transaction_id": "615380947141",
+      "date": "2026-06-02",
+      "time": "09:14 PM",
+      "description": "Received from Mr.Vedant Vaydeshkar Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 190.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "651923057567",
+      "transaction_id": "651923057567",
+      "date": "2026-06-02",
+      "time": "09:13 PM",
+      "description": "Received from VEDANT SANJAY VAYDESHKAR Paid to Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "CREDIT",
+      "amount": 210.0,
+      "payment_mode": "Google Pay UPI"
+    },
+    {
+      "id": "615210868978",
+      "transaction_id": "615210868978",
+      "date": "2026-06-01",
+      "time": "07:37 PM",
+      "description": "Paid to Pratik Anil Indis Paid by Bank of Baroda 2006",
+      "category": "Transfers",
+      "type": "DEBIT",
+      "amount": 200.0,
+      "payment_mode": "Google Pay UPI"
+    }
+  ],
+  "derived_ml_features": {
+    "syn_upi_txn_count_monthly": 35.8,
+    "syn_avg_txn_amount": 698.79,
+    "syn_txn_consistency": 1.0,
+    "syn_utility_payment_reliability": 0.81,
+    "syn_monthly_savings_rate": 0.412,
+    "syn_income_stability_score": 1.0
+  },
+  "provider": "Google Pay",
+  "total_extracted": 215,
+  "successfully_parsed": 215,
+  "unrecognized_count": 0,
+  "unrecognized_records": [],
+  "parsing_confidence": 1.0,
+  "warnings": []
+}

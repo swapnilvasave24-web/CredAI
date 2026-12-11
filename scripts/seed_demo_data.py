@@ -43,8 +43,14 @@ def main():
             inst_by_name[inst["name"]] = existing
 
         for acc in DEMO_ACCOUNTS:
-            if db.query(User).filter(User.email == acc["email"]).first():
-                print(f"Skipping existing user {acc['email']}")
+            existing = db.query(User).filter(User.email == acc["email"]).first()
+            if existing:
+                if existing.role != acc["role"]:
+                    existing.role = acc["role"]
+                    db.commit()
+                    print(f"Updated {acc['email']} role to {acc['role'].value}")
+                else:
+                    print(f"Skipping existing user {acc['email']}")
                 continue
             user = User(
                 name=acc["name"], email=acc["email"], password_hash=hash_password(acc["password"]),

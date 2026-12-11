@@ -1,0 +1,270 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-06T10:54:21Z",
+  "data_source": "synthetic",
+  "is_synthetic_dataset": true,
+  "model_details": {
+    "name": "CredAI Centralized Credit Risk Estimator",
+    "version": "xgb-centralized-v2",
+    "model_type": "Gradient Boosted Decision Trees (XGBoost) + Platt Calibration",
+    "framework": "xgboost 2.1.1, scikit-learn 1.5.1",
+    "preprocessor_hash": "025cca8e7dbb4ecb",
+    "decision_threshold": 0.31424710154533386,
+    "threshold_strategy": "precision_floor",
+    "threshold_rule_applied": "max_recall_subject_to_precision>=0.50",
+    "tuning": {
+      "method": "StratifiedKFold_5_RandomizedSearchCV",
+      "scoring": "average_precision",
+      "cv_best_pr_auc": 0.630831,
+      "best_params": {
+        "max_depth": 3,
+        "learning_rate": 0.04,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75,
+        "min_child_weight": 10,
+        "gamma": 0.1,
+        "reg_alpha": 0.05,
+        "reg_lambda": 3.0
+      }
+    }
+  },
+  "intended_use": {
+    "primary_purpose": "Privacy-preserving credit risk decision-support for human underwriting review.",
+    "intended_users": "Financial institutions, risk analysts, compliance officers, and loan applicants.",
+    "out_of_scope_uses": [
+      "Automated denial of credit without human-in-the-loop review.",
+      "Use as an official CIBIL, FICO, or bureau credit score.",
+      "Claiming performance on synthetic data reflects real-world production performance."
+    ]
+  },
+  "data_and_splits": {
+    "dataset_label": "SYNTHETIC (Home Credit Schema Prototype)",
+    "split_method": "stratified_holdout",
+    "train_pool_size": 16000,
+    "eval_holdout_size": 4000,
+    "internal_splits": {
+      "n_train_fit": 9600,
+      "n_early_stop": 2400,
+      "n_calibration": 2400,
+      "n_threshold": 1600,
+      "n_eval_holdout": 4000
+    },
+    "holdout_id_hash": "a65cb559af06ce6b",
+    "non_leakage_guarantee": "Separate train_fit / early_stop / calibration / threshold splits inside train_pool; zero overlap with eval_holdout."
+  },
+  "performance_metrics": {
+    "pr_auc": 0.616891,
+    "roc_auc": 0.899807,
+    "precision": 0.534161,
+    "recall": 0.688,
+    "f1_score": 0.601399,
+    "balanced_accuracy": 0.801143,
+    "target_precision": 0.5,
+    "recall_at_target_precision": 0.712,
+    "brier_score": 0.07146,
+    "expected_calibration_error": 0.01248,
+    "calibration_status": "well_calibrated",
+    "confidence_intervals_95": {
+      "roc_auc": [
+        0.88654,
+        0.91324
+      ],
+      "pr_auc": [
+        0.58245,
+        0.66072
+      ],
+      "precision": [
+        0.5,
+        0.5682
+      ],
+      "recall": [
+        0.64374,
+        0.72814
+      ],
+      "f1": [
+        0.57168,
+        0.6314
+      ],
+      "balanced_accuracy": [
+        0.77963,
+        0.82043
+      ],
+      "recall_at_target_precision": [
+        0.6635,
+        0.76553
+      ],
+      "brier_score": [
+        0.0663,
+        0.07697
+      ],
+      "ece": [
+        0.01027,
+        0.02273
+      ]
+    },
+    "informational": {
+      "accuracy": 0.886,
+      "positive_rate": 0.125,
+      "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+    }
+  },
+  "baselines": {
+    "majority_class": {
+      "pr_auc": 0.125,
+      "roc_auc": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "balanced_accuracy": 0.5,
+      "target_precision": 0.5,
+      "recall_at_target_precision": 0.0,
+      "brier_score_calibration": 0.109375,
+      "ece": 0.0,
+      "log_loss": 0.37677,
+      "confusion_matrix": [
+        [
+          3500,
+          0
+        ],
+        [
+          500,
+          0
+        ]
+      ],
+      "decision_threshold": 1.0,
+      "threshold_strategy": "majority_class",
+      "threshold_rule_applied": "predict_majority_negative_class",
+      "informational": {
+        "accuracy": 0.875,
+        "positive_rate": 0.125,
+        "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.5,
+          0.5
+        ],
+        "pr_auc": [
+          0.11549,
+          0.137
+        ],
+        "precision": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0
+        ],
+        "f1": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "recall_at_target_precision": [
+          0.0,
+          0.0
+        ],
+        "brier_score": [
+          0.10224,
+          0.11837
+        ],
+        "ece": [
+          0.00024,
+          0.01201
+        ]
+      }
+    },
+    "logistic_regression": {
+      "pr_auc": 0.634228,
+      "roc_auc": 0.908195,
+      "precision": 0.497902,
+      "recall": 0.712,
+      "f1": 0.586008,
+      "balanced_accuracy": 0.804714,
+      "target_precision": 0.5,
+      "recall_at_target_precision": 0.706,
+      "brier_score_calibration": 0.123895,
+      "ece": 0.175429,
+      "log_loss": 0.387512,
+      "confusion_matrix": [
+        [
+          3141,
+          359
+        ],
+        [
+          144,
+          356
+        ]
+      ],
+      "decision_threshold": 0.6886258959101498,
+      "threshold_strategy": "precision_floor",
+      "threshold_rule_applied": "max_recall_subject_to_precision>=0.50",
+      "informational": {
+        "accuracy": 0.87425,
+        "positive_rate": 0.125,
+        "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.89617,
+          0.91838
+        ],
+        "pr_auc": [
+          0.59239,
+          0.67716
+        ],
+        "precision": [
+          0.46298,
+          0.53098
+        ],
+        "recall": [
+          0.67266,
+          0.75154
+        ],
+        "f1": [
+          0.55382,
+          0.61738
+        ],
+        "balanced_accuracy": [
+          0.78409,
+          0.82164
+        ],
+        "recall_at_target_precision": [
+          0.63909,
+          0.78511
+        ],
+        "brier_score": [
+          0.11688,
+          0.13029
+        ],
+        "ece": [
+          0.16571,
+          0.18393
+        ]
+      }
+    }
+  },
+  "baseline_comparison_note": "Plain LogisticRegression outperforms XGBoost on PR-AUC (0.6342 vs 0.6169); inspect tuning or features.",
+  "drift_and_monitoring": {
+    "drift_status": "STABLE",
+    "mean_psi": 0.0029,
+    "max_psi": 0.0055,
+    "psi_thresholds": {
+      "stable": "< 0.10",
+      "warning": "0.10 - 0.25",
+      "retrain_required": ">= 0.25"
+    }
+  },
+  "fairness_and_governance": {
+    "evaluated_attributes": [
+      "CODE_GENDER"
+    ],
+    "demographic_parity_difference": 0.0,
+    "equal_opportunity_difference": 0.0651,
+    "adverse_action_notice": "Generated dynamically using per-applicant TreeSHAP feature contributions."
+  }
+}

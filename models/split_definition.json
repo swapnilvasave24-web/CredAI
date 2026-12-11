@@ -1,0 +1,11 @@
+{
+  "split_type": "stratified_holdout",
+  "total_rows": 20000,
+  "train_pool_rows": 16000,
+  "eval_holdout_rows": 4000,
+  "holdout_fraction": 0.2,
+  "seed": 42,
+  "holdout_id_hash": "a65cb559af06ce6b",
+  "target_rate_train": 0.125,
+  "target_rate_holdout": 0.125
+}

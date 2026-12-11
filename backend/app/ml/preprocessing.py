@@ -81,3 +81,40 @@ def transform(ct: ColumnTransformer, df: pd.DataFrame) -> np.ndarray:
 
 def get_feature_names(ct: ColumnTransformer) -> list[str]:
     return list(ct.get_feature_names_out())
+
+
+def compute_preprocessor_hash(ct: ColumnTransformer) -> str:
+    """Computes a deterministic hash of the fitted pipeline."""
+    import hashlib, json
+    try:
+        num_pipe = ct.named_transformers_["num"]
+        cat_pipe = ct.named_transformers_["cat"]
+        scaler = num_pipe.named_steps["scale"]
+        onehot = cat_pipe.named_steps["onehot"]
+
+        sig = {
+            "out_features": list(ct.get_feature_names_out()),
+            "scaler_mean": [round(float(x), 5) for x in scaler.mean_],
+            "scaler_scale": [round(float(x), 5) for x in scaler.scale_],
+            "onehot_cats": [[str(c) for c in cat] for cat in onehot.categories_],
+        }
+    except Exception:
+        # Fallback for unfitted/generic transformer
+        sig = {"features": NUMERIC_FEATURES + CATEGORICAL_FEATURES}
+
+    return hashlib.sha256(json.dumps(sig, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def validate_preprocessor_coupling(expected_hash: str, ct: ColumnTransformer) -> bool:
+    """
+    Verifies that the preprocessor matches the exact hash the model was trained with.
+    Refuses to load/infer if mismatched.
+    """
+    actual_hash = compute_preprocessor_hash(ct)
+    if actual_hash != expected_hash:
+        raise RuntimeError(
+            f"Artifact coupling violation: Model was trained with preprocessor hash '{expected_hash}', "
+            f"but current preprocessor has hash '{actual_hash}'. "
+            "Refusing to load or score with mismatched artifacts."
+        )
+    return True

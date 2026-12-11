@@ -2,8 +2,10 @@ import { useParams, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getAssessment } from '../services/api';
 import type { AssessmentResult } from '../types';
-import { ScoreRing, RiskBadge, RecoBadge, ShapChart, SkeletonCard, SectionHeader } from '../components/UI';
+import { ScoreRing, RiskBadge, RecoBadge, ShapChart, SkeletonCard, SectionHeader, formatAssessmentDateTime } from '../components/UI';
 import { AlertTriangle, ShieldCheck, Cpu } from 'lucide-react';
+import WhatIfSimulator from '../components/WhatIfSimulator';
+
 
 function RecommendationBox({ rec }: { rec: string }) {
   const cfg = {
@@ -69,8 +71,18 @@ export default function CreditResult() {
     <div className="space-y-6">
       <SectionHeader
         title="Assessment Results & SHAP Explanation"
-        subtitle={`Model version ${result.model_version} · Evaluated ${new Date(result.created_at).toLocaleString()}`}
+        subtitle={`Model version ${result.model_version} · Evaluated ${formatAssessmentDateTime(result.created_at)}`}
       />
+
+      {/* Demo Prototype Notice */}
+      <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/5 px-4 py-3 text-xs text-indigo-300 flex items-center justify-between">
+        <span>
+          <strong className="text-white">Demonstration Notice:</strong> This credit score is evaluated by an algorithmic prototype for demonstration purposes and does not guarantee loan eligibility or constitute an official credit offer.
+        </span>
+        <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30 text-indigo-200 shrink-0 ml-4">
+          Demo Output
+        </span>
+      </div>
 
       <div className="grid md:grid-cols-3 gap-6">
         {/* Score Ring Card */}
@@ -139,6 +151,14 @@ export default function CreditResult() {
           <p className="text-sm text-slate-500">No feature attribution data recorded for this run.</p>
         )}
       </div>
+
+      {/* Interactive What-If Counterfactual Simulator */}
+      <WhatIfSimulator
+        initialScore={result.credit_score}
+        initialRisk={result.risk_level}
+        initialDefaultProb={result.default_probability}
+        initialRecommendation={result.recommendation}
+      />
 
       {/* Disclaimer */}
       <div className="rounded-xl border border-white/[0.06] bg-slate-900/50 p-4 text-xs text-slate-500 flex items-start gap-3">

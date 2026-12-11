@@ -1,4 +1,6 @@
 """Tests for registration, login, logout, and JWT validation."""
+import subprocess
+import sys
 import pytest
 import pytest_asyncio
 
@@ -100,3 +102,19 @@ async def test_register_creates_applicant_profile(client):
                          headers={"Authorization": f"Bearer {token}"})
         assert r2.status_code == 200
         assert "id" in r2.json()
+
+
+def test_refuse_to_start_with_default_jwt_secret():
+    """Application must abort startup if JWT_SECRET_KEY is a known default or unsafe."""
+    res = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import os; os.environ['JWT_SECRET_KEY'] = 'change-this-to-a-long-random-value-before-deploying'; from app.main import app"
+        ],
+        cwd="backend",
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode != 0
+    assert "Refusing to start because JWT_SECRET_KEY is set to a default value" in res.stderr

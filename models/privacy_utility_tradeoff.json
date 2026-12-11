@@ -1,0 +1,62 @@
+[
+  {
+    "noise_multiplier": 0.0,
+    "rounds_completed": 9,
+    "best_round": 9,
+    "epsilon": null,
+    "delta": 1e-05,
+    "pr_auc": 0.622951,
+    "roc_auc": 0.905167,
+    "precision": 0.508172,
+    "recall": 0.684,
+    "recall_at_target_precision": 0.696,
+    "balanced_accuracy": 0.794714,
+    "pr_auc_ci95": null,
+    "roc_auc_ci95": null
+  },
+  {
+    "noise_multiplier": 1.0,
+    "rounds_completed": 20,
+    "best_round": 20,
+    "epsilon": 31.5129,
+    "delta": 1e-05,
+    "pr_auc": 0.599409,
+    "roc_auc": 0.896979,
+    "precision": 0.481119,
+    "recall": 0.688,
+    "recall_at_target_precision": 0.664,
+    "balanced_accuracy": 0.791,
+    "pr_auc_ci95": null,
+    "roc_auc_ci95": null
+  },
+  {
+    "noise_multiplier": 2.0,
+    "rounds_completed": 13,
+    "best_round": 13,
+    "epsilon": 10.3376,
+    "delta": 1e-05,
+    "pr_auc": 0.302435,
+    "roc_auc": 0.726095,
+    "precision": 0.456522,
+    "recall": 0.21,
+    "recall_at_target_precision": 0.068,
+    "balanced_accuracy": 0.587143,
+    "pr_auc_ci95": null,
+    "roc_auc_ci95": null
+  },
+  {
+    "noise_multiplier": 3.2,
+    "rounds_completed": 8,
+    "best_round": 8,
+    "epsilon": 4.6463,
+    "delta": 1e-05,
+    "pr_auc": 0.345367,
+    "roc_auc": 0.7449,
+    "precision": 0.424837,
+    "recall": 0.26,
+    "recall_at_target_precision": 0.156,
+    "balanced_accuracy": 0.604857,
+    "pr_auc_ci95": null,
+    "roc_auc_ci95": null
+  }
+]

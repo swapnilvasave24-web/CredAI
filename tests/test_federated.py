@@ -155,6 +155,8 @@ def test_federated_training_api_produces_real_metrics():
             body = r2.json()
             gm = body["final_global_metrics"]
             assert 0.5 <= gm["roc_auc"] <= 1.0, f"Suspicious ROC-AUC: {gm['roc_auc']}"
-            assert 0 <= gm["accuracy"] <= 1.0
+            assert 0.0 <= gm["pr_auc"] <= 1.0
+            assert 0.0 <= gm["balanced_accuracy"] <= 1.0
+            assert 0.0 <= gm["informational"]["accuracy"] <= 1.0
 
     asyncio.run(_run())

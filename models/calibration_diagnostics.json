@@ -1,0 +1,47 @@
+{
+  "brier_score": 0.07146,
+  "expected_calibration_error": 0.01248,
+  "calibration_status": "well_calibrated",
+  "reliability_curve": [
+    {
+      "bin": 1,
+      "predicted_probability": 0.0239,
+      "observed_frequency": 0.0273
+    },
+    {
+      "bin": 2,
+      "predicted_probability": 0.1423,
+      "observed_frequency": 0.1414
+    },
+    {
+      "bin": 3,
+      "predicted_probability": 0.2456,
+      "observed_frequency": 0.178
+    },
+    {
+      "bin": 4,
+      "predicted_probability": 0.3491,
+      "observed_frequency": 0.3224
+    },
+    {
+      "bin": 5,
+      "predicted_probability": 0.4497,
+      "observed_frequency": 0.4275
+    },
+    {
+      "bin": 6,
+      "predicted_probability": 0.5472,
+      "observed_frequency": 0.5252
+    },
+    {
+      "bin": 7,
+      "predicted_probability": 0.6476,
+      "observed_frequency": 0.6135
+    },
+    {
+      "bin": 8,
+      "predicted_probability": 0.7293,
+      "observed_frequency": 0.8734
+    }
+  ]
+}

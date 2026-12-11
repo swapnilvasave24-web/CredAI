@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 # Must be set before any app import (affects app.config.settings)
 os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
+os.environ.setdefault("JWT_SECRET_KEY", "ci-test-secure-random-jwt-secret-key-minimum-32-chars-long")
 
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
@@ -67,6 +68,7 @@ def _seed():
             db.add(Institution(name=name, type=typ, status="ACTIVE"))
         db.commit()
         bank_a = db.query(Institution).filter(Institution.name == "Bank A").first()
+        bank_b = db.query(Institution).filter(Institution.name == "Bank B").first()
 
         for u in [
             User(name="Applicant", email="applicant@test.example.com",
@@ -76,6 +78,9 @@ def _seed():
             User(name="Bank A User", email="banka@test.example.com",
                  password_hash=hash_password("TestPass99!"), role=RoleEnum.INSTITUTION,
                  institution_id=bank_a.id),
+            User(name="Bank B User", email="bankb@test.example.com",
+                 password_hash=hash_password("TestPass99!"), role=RoleEnum.INSTITUTION,
+                 institution_id=bank_b.id),
         ]:
             db.add(u)
         db.commit()
@@ -110,6 +115,7 @@ GOOD_ASSESSMENT = {
     "syn_upi_txn_count_monthly": 35, "syn_avg_txn_amount": 1200, "syn_txn_consistency": 0.85,
     "syn_utility_payment_reliability": 0.92, "syn_monthly_savings_rate": 0.18,
     "syn_income_stability_score": 0.80,
+    "consent_granted": True,
 }
 
 BAD_ASSESSMENT = {
@@ -120,4 +126,5 @@ BAD_ASSESSMENT = {
     "syn_upi_txn_count_monthly": 1, "syn_avg_txn_amount": 50, "syn_txn_consistency": 0.05,
     "syn_utility_payment_reliability": 0.03, "syn_monthly_savings_rate": 0.005,
     "syn_income_stability_score": 0.04,
+    "consent_granted": True,
 }

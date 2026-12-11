@@ -1,18 +1,34 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShieldCheck, Eye, EyeOff, ChevronDown } from 'lucide-react';
+import { ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ErrorMessage, Spinner } from '../components/UI';
+
+type LoginRole = 'APPLICANT' | 'INSTITUTION' | 'ADMIN';
+
+const ROLE_DEMOS: Record<LoginRole, { label: string; email: string }[]> = {
+  APPLICANT: [
+    { label: 'Demo Applicant', email: 'applicant@demo.credai.app' },
+  ],
+  INSTITUTION: [
+    { label: 'Bank A', email: 'banka@demo.credai.app' },
+    { label: 'Bank B', email: 'bankb@demo.credai.app' },
+    { label: 'FinTech C', email: 'fintechc@demo.credai.app' },
+  ],
+  ADMIN: [
+    { label: 'Platform Admin', email: 'admin@demo.credai.app' },
+  ],
+};
 
 export default function Login() {
   const { login } = useAuth();
   const navigate   = useNavigate();
+  const [roleTab,  setRoleTab]  = useState<LoginRole>('APPLICANT');
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
   const [showPw,   setShowPw]   = useState(false);
   const [loading,  setLoading]  = useState(false);
   const [error,    setError]    = useState('');
-  const [devOpen,  setDevOpen]  = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,10 +48,9 @@ export default function Login() {
     }
   };
 
-  const fillDemo = (email: string) => {
-    setEmail(email);
+  const fillDemo = (demoEmail: string) => {
+    setEmail(demoEmail);
     setPassword('DemoPass123!');
-    setDevOpen(false);
   };
 
   return (
@@ -57,9 +72,6 @@ export default function Login() {
           <h2 className="text-4xl font-extrabold text-white leading-tight mb-4">
             Privacy-First<br />Credit Intelligence
           </h2>
-          <p className="text-slate-400 text-base leading-relaxed max-w-xs">
-            Powered by federated machine learning and SHAP explainability. Your data stays with you.
-          </p>
         </div>
         <div className="relative z-10 text-xs text-slate-600">
           Not an official credit bureau score · For demonstration only
@@ -78,7 +90,25 @@ export default function Login() {
           </Link>
 
           <h1 className="text-2xl font-bold text-white mb-1">Welcome back</h1>
-          <p className="text-sm text-slate-400 mb-8">Sign in to your account</p>
+          <p className="text-sm text-slate-400 mb-6">Sign in to your account</p>
+
+          {/* Role selector */}
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-900 border border-white/[0.06] mb-6">
+            {(['APPLICANT', 'INSTITUTION', 'ADMIN'] as LoginRole[]).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRoleTab(r)}
+                className={`py-2 text-xs font-semibold rounded-lg transition-colors ${
+                  roleTab === r
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {r === 'APPLICANT' ? 'Applicant' : r === 'INSTITUTION' ? 'Institution' : 'Admin'}
+              </button>
+            ))}
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -106,33 +136,29 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Dev accounts collapsible */}
-          <div className="mt-6 rounded-xl border border-white/[0.06] overflow-hidden">
-            <button
-              onClick={() => setDevOpen(o => !o)}
-              className="w-full flex items-center justify-between px-4 py-3 text-xs
-                         text-slate-500 hover:text-slate-300 hover:bg-white/[0.04] transition-colors">
-              <span>Dev / demo accounts</span>
-              <ChevronDown size={14} className={`transition-transform ${devOpen ? 'rotate-180' : ''}`} />
-            </button>
-            {devOpen && (
-              <div className="px-4 pb-3 space-y-1.5 border-t border-white/[0.04]">
-                {[
-                  { label: 'Applicant',    email: 'applicant@demo.credai.app' },
-                  { label: 'Institution',  email: 'banka@demo.credai.app' },
-                  { label: 'Admin',        email: 'admin@demo.credai.app' },
-                ].map(({ label, email: e }) => (
-                  <button key={e} onClick={() => fillDemo(e)}
-                    className="w-full flex items-center justify-between text-xs px-3 py-2
-                               rounded-lg hover:bg-white/[0.05] text-slate-400
-                               hover:text-slate-200 transition-colors">
-                    <span>{label}</span>
-                    <span className="text-slate-600">{e}</span>
-                  </button>
-                ))}
-                <p className="text-[10px] text-slate-600 pt-1">Password: DemoPass123!</p>
-              </div>
-            )}
+          {/* Role-specific demo account */}
+          <div className="mt-6 rounded-xl border border-white/[0.06] bg-slate-900/50 p-4 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-slate-300">
+                {roleTab === 'APPLICANT' ? 'Applicant' : roleTab === 'INSTITUTION' ? 'Institution' : 'Admin'} Demo Account
+              </span>
+              <span className="text-[10px] text-slate-500">Password: DemoPass123!</span>
+            </div>
+            <div className="space-y-1.5">
+              {ROLE_DEMOS[roleTab].map(({ label, email: demoEmail }) => (
+                <button
+                  key={demoEmail}
+                  type="button"
+                  onClick={() => fillDemo(demoEmail)}
+                  className="w-full flex items-center justify-between text-xs px-3 py-2
+                             rounded-lg bg-white/[0.03] hover:bg-white/[0.07] text-slate-300
+                             hover:text-white transition-colors border border-white/[0.04]"
+                >
+                  <span>{label}</span>
+                  <span className="font-mono text-indigo-300 text-[11px]">{demoEmail}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           <p className="text-center text-sm text-slate-500 mt-6">

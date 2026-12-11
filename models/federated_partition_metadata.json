@@ -1,0 +1,49 @@
+{
+  "partition_method": "Dirichlet(alpha=0.5)_label_skew_plus_feature_shift",
+  "global_train_pool_rows": 16000,
+  "global_target_positive_rate": 0.125,
+  "clients": {
+    "bank_a": {
+      "n_records": 4508,
+      "pct_of_total": 28.18,
+      "target_positive_rate": 0.063665,
+      "label_skew_delta_from_global": -0.061335,
+      "mean_income": 178802.01,
+      "income_shift_ratio_vs_global": 1.0385,
+      "median_age": 45.98,
+      "mean_bureau_loans": 2.5002,
+      "salaried_share": 0.7045,
+      "profile_description": "Prime Commercial Bank (Prime Salaried)"
+    },
+    "bank_b": {
+      "n_records": 4683,
+      "pct_of_total": 29.27,
+      "target_positive_rate": 0.312193,
+      "label_skew_delta_from_global": 0.187193,
+      "mean_income": 143179.18,
+      "income_shift_ratio_vs_global": 0.8316,
+      "median_age": 46.21,
+      "mean_bureau_loans": 2.3666,
+      "salaried_share": 0.4249,
+      "profile_description": "Regional & Microfinance (Self-Employed / MSME)"
+    },
+    "fintech_c": {
+      "n_records": 6809,
+      "pct_of_total": 42.56,
+      "target_positive_rate": 0.036863,
+      "label_skew_delta_from_global": -0.088137,
+      "mean_income": 187718.36,
+      "income_shift_ratio_vs_global": 1.0903,
+      "median_age": 41.59,
+      "mean_bureau_loans": 1.9178,
+      "salaried_share": 0.539,
+      "profile_description": "Neo-Bank / FinTech (Young & New-to-Credit)"
+    }
+  },
+  "heterogeneity_summary": {
+    "label_rate_min": 0.036863,
+    "label_rate_max": 0.312193,
+    "label_rate_spread": 0.27533,
+    "mean_income_spread": 44539.17
+  }
+}

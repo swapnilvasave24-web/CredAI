@@ -28,14 +28,71 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-credai}:${POSTGRES_PASSWORD:-credai_dev_password}@db:5432/${POSTGRES_DB:-credai}
-      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-secret-in-production}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-c927f8d6a8947610be5c94fa103759a2d815e937b420f18471b02947192847a1}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      DATA_SOURCE: ${DATA_SOURCE:-synthetic}
+      FEDERATED_CLIENT_URLS: bank_a=http://fl-bank-a:8101,bank_b=http://fl-bank-b:8102,fintech_c=http://fl-fintech-c:8103
+      FEDERATED_CLIENT_KEYS: bank_a=${FL_KEY_BANK_A:-dev-fl-key-bank-a},bank_b=${FL_KEY_BANK_B:-dev-fl-key-bank-b},fintech_c=${FL_KEY_FINTECH_C:-dev-fl-key-fintech-c}
     volumes:
-      - credai_models:/app/models
-      - credai_data:/app/data
+      - ./models:/app/models
+      - ./data/processed:/app/data/processed
     ports:
       - "8000:8000"
+
+  fl-bank-a:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    entrypoint: []
+    command: ["uvicorn", "app.federated.client_service:app", "--host", "0.0.0.0", "--port", "8101"]
+    environment:
+      CLIENT_ID: bank_a
+      CLIENT_DATA_DIR: /app/client_data
+      FEDERATED_CLIENT_API_KEY: ${FL_KEY_BANK_A:-dev-fl-key-bank-a}
+    volumes:
+      - ./data/federated/bank_a_train.csv:/app/client_data/bank_a_train.csv:ro
+      - ./data/federated/bank_a_val.csv:/app/client_data/bank_a_val.csv:ro
+      - ./models/preprocessor.joblib:/app/models/preprocessor.joblib:ro
+    ports:
+      - "8101:8101"
+
+  fl-bank-b:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    entrypoint: []
+    command: ["uvicorn", "app.federated.client_service:app", "--host", "0.0.0.0", "--port", "8102"]
+    environment:
+      CLIENT_ID: bank_b
+      CLIENT_DATA_DIR: /app/client_data
+      FEDERATED_CLIENT_API_KEY: ${FL_KEY_BANK_B:-dev-fl-key-bank-b}
+    volumes:
+      - ./data/federated/bank_b_train.csv:/app/client_data/bank_b_train.csv:ro
+      - ./data/federated/bank_b_val.csv:/app/client_data/bank_b_val.csv:ro
+      - ./models/preprocessor.joblib:/app/models/preprocessor.joblib:ro
+    ports:
+      - "8102:8102"
+
+  fl-fintech-c:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    entrypoint: []
+    command: ["uvicorn", "app.federated.client_service:app", "--host", "0.0.0.0", "--port", "8103"]
+    environment:
+      CLIENT_ID: fintech_c
+      CLIENT_DATA_DIR: /app/client_data
+      FEDERATED_CLIENT_API_KEY: ${FL_KEY_FINTECH_C:-dev-fl-key-fintech-c}
+    volumes:
+      - ./data/federated/fintech_c_train.csv:/app/client_data/fintech_c_train.csv:ro
+      - ./data/federated/fintech_c_val.csv:/app/client_data/fintech_c_val.csv:ro
+      - ./models/preprocessor.joblib:/app/models/preprocessor.joblib:ro
+    ports:
+      - "8103:8103"
 
   frontend:
     build:
@@ -45,9 +102,37 @@ services:
     depends_on:
       - backend
     ports:
-      - "3000:80"
+      - "5173:80"
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    restart: unless-stopped
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - credai_prom_data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - backend
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - credai_grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
 
 volumes:
   credai_pg_data:
   credai_models:
   credai_data:
+  credai_prom_data:
+  credai_grafana_data:

@@ -160,9 +160,11 @@ def test_shap_returns_correct_structure():
 
     model = load_model()
     ct = load_preprocessor()
-    holdout_path = Path(__file__).resolve().parents[1] / "models" / "holdout_test.csv"
+    holdout_path = Path(__file__).resolve().parents[1] / "data" / "processed" / "eval_holdout.csv"
+    bg_path = Path(__file__).resolve().parents[1] / "models" / "shap_background.csv"
     holdout = pd.read_csv(holdout_path)
-    explainer, _ = get_explainer(model, holdout)
+    bg_df = pd.read_csv(bg_path) if bg_path.exists() else None
+    explainer, _ = get_explainer(model, bg_df)
 
     row = holdout.head(1).copy()
     result = explain_instance(model, ct, explainer, row)
@@ -185,9 +187,11 @@ def test_shap_values_not_all_zero():
     from app.explainability.shap_explainer import get_explainer, explain_instance
     model = load_model()
     ct = load_preprocessor()
-    holdout_path = Path(__file__).resolve().parents[1] / "models" / "holdout_test.csv"
+    holdout_path = Path(__file__).resolve().parents[1] / "data" / "processed" / "eval_holdout.csv"
+    bg_path = Path(__file__).resolve().parents[1] / "models" / "shap_background.csv"
     holdout = pd.read_csv(holdout_path)
-    explainer, _ = get_explainer(model, holdout)
+    bg_df = pd.read_csv(bg_path) if bg_path.exists() else None
+    explainer, _ = get_explainer(model, bg_df)
     row = holdout.head(1).copy()
     result = explain_instance(model, ct, explainer, row)
     shap_vals = [abs(c["shap_value"]) for c in result["top_contributors"]]
@@ -201,12 +205,140 @@ def test_synthetic_features_labeled_correctly():
     from app.explainability.shap_explainer import get_explainer, explain_instance
     model = load_model()
     ct = load_preprocessor()
-    holdout_path = Path(__file__).resolve().parents[1] / "models" / "holdout_test.csv"
+    holdout_path = Path(__file__).resolve().parents[1] / "data" / "processed" / "eval_holdout.csv"
+    bg_path = Path(__file__).resolve().parents[1] / "models" / "shap_background.csv"
     holdout = pd.read_csv(holdout_path)
-    explainer, _ = get_explainer(model, holdout)
+    bg_df = pd.read_csv(bg_path) if bg_path.exists() else None
+    explainer, _ = get_explainer(model, bg_df)
     row = holdout.head(5)
     for _, r in row.iterrows():
         result = explain_instance(model, ct, explainer, pd.DataFrame([r]))
         for c in result["top_contributors"]:
             if "syn_" in c["feature"]:
                 assert c["is_synthetic"], f"syn_ feature {c['feature']} not labeled as synthetic"
+
+
+# ─── Invalid probabilities & bounds tests ──────────────────────────────────
+
+def test_invalid_probabilities_raise_error():
+    """Ensure NaN, Inf, None, negative, or >1 probabilities raise ValueError."""
+    from app.ml.credit_score import validate_probability
+    for invalid_val in [np.nan, np.inf, -np.inf, -0.01, 1.01, None, "bad"]:
+        with pytest.raises(ValueError):
+            validate_probability(invalid_val)
+        with pytest.raises(ValueError):
+            probability_to_score(invalid_val)
+
+
+def test_score_boundaries_strict():
+    """Probability 0.0 must map to exactly 850 and 1.0 to exactly 300."""
+    assert probability_to_score(0.0) == 850
+    assert probability_to_score(1.0) == 300
+    assert SCORE_MIN == 300
+    assert SCORE_MAX == 850
+
+
+def test_feature_schema_file_valid():
+    """Verify models/feature_schema.json exists and defines 300-850 bounds."""
+    import json
+    schema_path = Path(__file__).resolve().parents[1] / "models" / "feature_schema.json"
+    assert schema_path.exists(), "models/feature_schema.json does not exist"
+    with open(schema_path) as f:
+        schema = json.load(f)
+    range_info = schema.get("score_range") or schema.get("score_bounds")
+    assert range_info is not None
+    assert range_info["min"] == 300
+    assert range_info["max"] == 850
+    assert schema["model_version"] == "xgb-centralized-v2"
+    assert len(schema["features"]["numeric"]) > 0
+    assert len(schema["features"]["categorical"]) > 0
+
+
+# ─── Step 1: PR-AUC, separate splits, baselines, business threshold tests ───
+
+def test_split_data_five_way_disjoint():
+    """train_fit, early_stop, calibration, threshold, and test splits must not share applicant IDs."""
+    from app.ml.train import split_data
+    from app.ml.splits import TRAIN_POOL_PATH
+    df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "processed" / "applicant_dataset.csv")
+    train_fit, early, calib, thresh, test = split_data(df)
+    assert len(train_fit) > 0 and len(early) > 0 and len(calib) > 0 and len(thresh) > 0 and len(test) > 0
+
+    id_col = "applicant_id" if "applicant_id" in df.columns else "SK_ID_CURR"
+    sets = [set(train_fit[id_col]), set(early[id_col]), set(calib[id_col]), set(thresh[id_col]), set(test[id_col])]
+    for i in range(len(sets)):
+        for j in range(i + 1, len(sets)):
+            assert sets[i].isdisjoint(sets[j]), f"Overlap between split {i} and {j}"
+
+
+def test_threshold_selection_strategies_unclipped():
+    """Threshold selector implements precision_floor and min_cost without [0.15, 0.50] hard clipping."""
+    from app.ml.metrics import select_decision_threshold
+    rng = np.random.default_rng(7)
+    y_true = np.array([0] * 180 + [1] * 20)
+    # High separation around 0.70 threshold (> 0.50 upper bound of old clip)
+    y_prob = np.concatenate([rng.uniform(0.05, 0.55, size=180), rng.uniform(0.65, 0.95, size=20)])
+
+    res_pf = select_decision_threshold(y_true, y_prob, strategy="precision_floor", target_precision=0.90)
+    assert res_pf["threshold"] > 0.50, f"Threshold unexpectedly clipped: {res_pf['threshold']}"
+
+    res_mc = select_decision_threshold(y_true, y_prob, strategy="min_cost", cost_fn=5.0, cost_fp=1.0)
+    assert 0.0 < res_mc["threshold"] < 1.0
+
+
+def test_evaluate_predictions_accuracy_informational_only():
+    """Accuracy must reside strictly inside `informational` and CIs must be computed."""
+    from app.ml.metrics import evaluate_predictions
+    y_true = np.array([0] * 80 + [1] * 20)
+    y_prob = np.linspace(0.05, 0.95, 100)
+    res = evaluate_predictions(y_true, y_prob, threshold=0.75, compute_ci=True, n_bootstraps=50)
+
+    assert "accuracy" not in res
+    assert "accuracy" in res["informational"]
+    assert "pr_auc" in res
+    assert "balanced_accuracy" in res
+    assert "recall_at_target_precision" in res
+    assert "pr_auc" in res["confidence_intervals_95"]
+    assert "roc_auc" in res["confidence_intervals_95"]
+
+
+# ─── Step 3: Leakage & stale artifact invariants ───────────────────────────
+
+def test_no_holdout_leakage_across_data_and_models():
+    """
+    Asserts:
+      1. Stale models/holdout_test.csv is removed.
+      2. No applicant_id in data/processed/eval_holdout.csv appears in train_pool,
+         shap_background.csv, or any federated client train/val partition.
+    """
+    root = Path(__file__).resolve().parents[1]
+    assert not (root / "models" / "holdout_test.csv").exists(), "Stale models/holdout_test.csv must be deleted"
+
+    eval_df = pd.read_csv(root / "data" / "processed" / "eval_holdout.csv")
+    eval_ids = set(eval_df["applicant_id"])
+    assert len(eval_ids) > 0
+
+    train_files = [
+        root / "data" / "processed" / "train_pool.csv",
+        root / "models" / "shap_background.csv",
+    ] + list((root / "data" / "federated").glob("*.csv"))
+
+    for tf in train_files:
+        assert tf.exists(), f"Expected training file missing: {tf}"
+        tdf = pd.read_csv(tf)
+        overlap = eval_ids.intersection(set(tdf["applicant_id"]))
+        assert len(overlap) == 0, f"Data leakage: {len(overlap)} eval_holdout IDs found in {tf.name}"
+
+
+def test_model_registry_uses_relative_paths_and_no_test_entries():
+    """Registry must store repo-relative paths and never contain test artifacts."""
+    import json
+    root = Path(__file__).resolve().parents[1]
+    reg_path = root / "models" / "model_registry.json"
+    assert reg_path.exists()
+    entries = json.loads(reg_path.read_text())
+    for e in entries:
+        assert e["version"] != "corrupt-candidate-v1", "Test entry leaked into shipped model_registry.json"
+        mp = e.get("model_path", "")
+        assert not mp.startswith("/"), f"Absolute model_path found in registry: {mp}"
+

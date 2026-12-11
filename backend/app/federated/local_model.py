@@ -4,15 +4,10 @@ a logistic-regression classifier trained with mini-batch gradient descent,
 implemented directly in NumPy so weights are trivially serializable
 plain arrays -- exactly what gets exchanged with the FedAvg server.
 
-WHY NOT FLOWER + PYTORCH HERE: this sandbox has tight disk/network limits
-that make a full PyTorch+CUDA-toolchain install unreliable. The federated
-mechanics implemented in server.py (weight averaging by FedAvg, multi-round
-orchestration, local-only raw data) are the same regardless of which local
-model library backs each client. `backend/app/federated/flower_optional/`
-contains an equivalent Flower+PyTorch client/server if you want to run the
-"official" Flower stack in an environment with more resources -- swapping
-it in does not change any other part of the app (API, DB, frontend all
-talk to the same FederatedOrchestrator interface).
+The federated mechanics (weight averaging by FedAvg, multi-round
+orchestration, local-only raw data) ensure clients train locally on
+their respective data partitions while the central orchestrator aggregates
+weight updates.
 """
 import numpy as np
 
@@ -63,5 +58,16 @@ class LogisticRegressionNP:
         loss = -np.mean(
             sample_weight * (y * np.log(final_preds + 1e-9) + (1 - y) * np.log(1 - final_preds + 1e-9))
         )
-        acc = float(((final_preds >= 0.5).astype(int) == y).mean())
-        return {"local_loss": float(loss), "local_accuracy": acc, "n_samples": int(n)}
+        from sklearn.metrics import average_precision_score, balanced_accuracy_score, roc_auc_score
+        y_bin = (final_preds >= 0.5).astype(int)
+        has_both = len(np.unique(y)) >= 2
+        pr_auc = float(average_precision_score(y, final_preds)) if has_both else float(np.mean(y))
+        roc_auc = float(roc_auc_score(y, final_preds)) if has_both else 0.5
+        bal_acc = float(balanced_accuracy_score(y, y_bin)) if has_both else 0.5
+        return {
+            "local_loss": float(loss),
+            "local_pr_auc": pr_auc,
+            "local_roc_auc": roc_auc,
+            "local_balanced_accuracy": bal_acc,
+            "n_samples": int(n),
+        }

@@ -1,0 +1,186 @@
+================================================================================
+CREDAI — PRIVACY-PRESERVING FEDERATED CREDIT RISK & UPI ANALYTICS PLATFORM
+COMPLETE PROJECT DOCUMENTATION
+================================================================================
+
+--------------------------------------------------------------------------------
+1. INTRODUCTION
+--------------------------------------------------------------------------------
+CredAI is a full-stack, privacy-preserving credit risk assessment and alternative
+financial analytics platform. It combines traditional credit bureau attributes
+with Google Pay (UPI) transaction statement analytics, hard financial
+affordability guardrails, SHAP-based explainability, institution-isolated local
+model training, and centrally coordinated Federated Learning (FedAvg).
+
+Key Design Principles:
+- Zero raw-data sharing across institutions during Federated Learning.
+- Strict separation between ML default probability prediction and hard lending
+  affordability policy (EMI-to-income, DTI, Loan-to-Income).
+- Honest verification status labeling (SELF_DECLARED, DOCUMENT_EXTRACTED,
+  EXTERNALLY_VERIFIED) and explicit user consent enforcement.
+- Role-based access control (APPLICANT, INSTITUTION, ADMIN) with tenant-level
+  data isolation.
+
+--------------------------------------------------------------------------------
+2. OBJECTIVES
+--------------------------------------------------------------------------------
+1. Provide applicants with transparent, explainable creditworthiness scores
+   (300-850) and default probability estimates backed by SHAP attributions.
+2. Enforce hard financial affordability checks (proposed EMI using actual
+   interest rate and loan tenure, existing EMI, DTI, and LTI) so unaffordable
+   loans cannot be approved solely on ML scores.
+3. Extract, validate, and visualize real transaction metrics from user-uploaded
+   Google Pay PDF statements without hardcoding or fabricating data.
+4. Enable each registered financial institution to upload its own authorized
+   dataset, train isolated local models (Logistic Regression / XGBoost), and
+   evaluate them locally.
+5. Enable the platform Admin to coordinate Centralized Federated Learning
+   (FedAvg) across eligible institutions using only model weight updates
+   (coef_, intercept_, sample_count), never raw customer records.
+
+--------------------------------------------------------------------------------
+3. TECH STACK
+--------------------------------------------------------------------------------
+Frontend:
+- React 18 + TypeScript + Vite
+- Tailwind CSS (dark fintech theme with indigo/purple accents)
+- TanStack React Query (server state & cache invalidation)
+- Recharts (interactive UPI financial charts & visualizations)
+- Lucide React (UI icons)
+
+Backend:
+- Python 3.13 + FastAPI + Uvicorn
+- SQLAlchemy ORM + SQLite / PostgreSQL
+- Pydantic v2 (strict request/response validation)
+- JWT Authentication + Role-Based Access Control (RBAC)
+- PyMuPDF (fitz) for Google Pay PDF statement parsing
+
+Machine Learning & Federated Learning:
+- scikit-learn (ColumnTransformer, StandardScaler, OneHotEncoder,
+  LogisticRegression, RandomForest, GradientBoosting, calibration, metrics)
+- XGBoost (XGBClassifier)
+- SHAP (TreeExplainer for per-assessment feature attributions)
+- Joblib (model & preprocessor artifact serialization)
+
+--------------------------------------------------------------------------------
+4. SYSTEM ARCHITECTURE
+--------------------------------------------------------------------------------
+CredAI is organized into four core layers:
+
+1. Presentation Layer (frontend/src/):
+   - Applicant Portal: Financial Assessment form, Credit Result & SHAP
+     Explanation view, What-If Simulator, Assessment History (with delete),
+     and UPI Financial Insights dashboard.
+   - Institution Portal: Application Review & Lending Decisions, plus an
+     isolated Model Training tab (dataset upload, local training, metrics,
+     version history, and deployed global model status).
+   - Admin Portal: Platform Governance, User/Institution management, Audit
+     Logs, and Federated Learning Management (participant selection, FedAvg
+     round orchestration, approval, and global model publishing).
+
+2. API & Security Layer (backend/app/api/):
+   - auth_routes.py: Registration, login, JWT tokens, refresh/revocation.
+   - applicant_routes.py: Assessments, history, delete assessment, SHAP
+     explanations, adverse action notices, consent revocation, data export.
+   - upi_routes.py: Google Pay PDF upload, insights retrieval, statement delete.
+   - institution_routes.py: Tenant-scoped application review, decisions,
+     local dataset upload/validation, local model training, model activation.
+   - admin_routes.py: User/institution governance, audit logs, centralized
+     federated round orchestration, approval, rejection, and publishing.
+
+3. Service & ML Layer (backend/app/services/, backend/app/ml/, backend/app/federated/):
+   - inference_service.py: Cached model/explainer loading, feature row
+     construction, diagnostic logging, SHAP explanation generation.
+   - credit_score.py: Proposed EMI calculation, affordability policy checks,
+     credit score mapping (300-850), risk level, and recommendation.
+   - upi_parser.py: Google Pay PDF transaction extraction & validation.
+   - institution_training_service.py: Per-institution dataset validation,
+     local training, metric computation, and FedAvg weight extraction.
+   - federated_orchestration_service.py: Sample-count-weighted FedAvg
+     aggregation, dimension compatibility checks, global evaluation, and
+     deployment tracking.
+
+4. Persistence Layer (backend/app/models/entities.py):
+   - Core entities: User, ApplicantProfile, FinancialProfile,
+     CreditAssessment, AssessmentExplanation, AdverseActionNotice,
+     Institution, InstitutionDecision, PlatformAuditLog.
+   - Institution & FL entities: InstitutionDataset, InstitutionLocalModel,
+     FederatedOrchestrationRound, FederatedRoundParticipant,
+     GlobalModelDeployment.
+
+--------------------------------------------------------------------------------
+5. END-TO-END WORKFLOWS
+--------------------------------------------------------------------------------
+A. Applicant Credit Assessment Workflow:
+   1. Applicant grants explicit consent and submits financial, bureau,
+      loan tenure, interest rate, and alternative/UPI inputs.
+   2. Backend validates inputs via Pydantic (AssessmentRequest), updates
+      FinancialProfile, and builds the canonical feature vector.
+   3. Preprocessor (ColumnTransformer) transforms features; XGBoost predicts
+      default probability; SHAP computes top positive/negative drivers.
+   4. Hard affordability layer computes proposed EMI, total EMI, DTI,
+      EMI-to-income, and Loan-to-Income ratios against configurable thresholds.
+   5. Final recommendation (ELIGIBLE / REVIEW / NOT_ELIGIBLE) is persisted
+      with full diagnostic logging and displayed on the Credit Result page.
+
+B. Institution Local Training & Centralized Federated Learning Workflow:
+   1. Institution A and Institution B each upload their own CSV datasets;
+      backend validates schema (ALL_FEATURES + TARGET) and stores files in
+      isolated directories (models/institutions/{institution_id}/).
+   2. Each institution trains a local model (Logistic Regression for FedAvg
+      compatibility, or XGBoost for local-only use) and inspects metrics.
+   3. Admin opens Federated Learning Management, selects eligible
+      institutions, configures min_participants and local_epochs, and starts
+      a federated round.
+   4. Server extracts only weight updates (coef_, intercept_, sample_count)
+      from compatible Logistic Regression models, rejects incompatible models
+      (e.g., XGBoost or mismatched dimensions), and performs weighted FedAvg.
+   5. Admin reviews global round metrics, approves the global model, and
+      publishes it to participating institutions.
+
+--------------------------------------------------------------------------------
+6. DETAILED TECHNICAL MODULES
+--------------------------------------------------------------------------------
+6.1 Model Training & Evaluation:
+- Preprocessing: Canonical ColumnTransformer (build_pipeline() in
+  backend/app/ml/preprocessing.py) with StandardScaler for numeric features
+  and OneHotEncoder for categorical features.
+- Baseline & Synthetic Comparison (n_train=16,000, n_eval=4,000):
+  * LogisticRegression: ROC-AUC=0.9095, PR-AUC=0.6385, F1=0.4600, Brier=0.1236
+  * RandomForest:       ROC-AUC=0.8824, PR-AUC=0.5538, F1=0.4088, Brier=0.1172
+  * GradientBoosting:   ROC-AUC=0.8972, PR-AUC=0.6077, F1=0.5665, Brier=0.0728
+  * XGBoost:            ROC-AUC=0.8993, PR-AUC=0.6156, F1=0.5803, Brier=0.0713
+- Metrics tracked per institution model: Accuracy, Precision, Recall, F1,
+  ROC-AUC, PR-AUC, Brier Score, and Confusion Matrix.
+
+6.2 Federated Learning & Differential Privacy:
+- Centralized FedAvg: Sample-count-weighted averaging of Logistic Regression
+  parameters (coef_ and intercept_). Heterogeneous models (XGBoost) are
+  never blindly averaged.
+- Differential Privacy Tradeoff (3-round evaluation, clip_norm=1.0, delta=1e-5):
+  * noise=0.0 (Non-DP): ROC-AUC=0.9058, PR-AUC=0.6237, F1=0.5909
+  * noise=0.5 (eps=22.68): ROC-AUC=0.8893, PR-AUC=0.5755, F1=0.5618
+  * noise=1.0 (eps=9.84):  ROC-AUC=0.8455, PR-AUC=0.4580, F1=0.4252
+
+6.3 SHAP Explainability:
+- Uses shap.TreeExplainer on the trained XGBoost model to compute per-instance
+  SHAP values for every assessment.
+- Maps raw feature names to human-readable labels, distinguishes positive vs.
+  risk-increasing contributors, and marks synthetic alternative features.
+- Exposed via GET /assessments/{id}/explanation and rendered on CreditResult.
+
+6.4 Google Pay PDF Parsing & Visualization:
+- Parser (backend/app/services/upi_parser.py): Uses PyMuPDF (fitz) to extract
+  multi-page Google Pay statement transactions, normalizing Transaction ID,
+  Date & Time, Counterparty/Description, Amount (INR), Type (CREDIT for
+  "Received from", DEBIT for "Paid to"), and Payment Mode.
+- Validation: Deduplicates by Transaction ID, validates amounts/dates,
+  reports unrecognized records and parsing confidence, and reconciles totals.
+- Security: Scoped to authenticated user, masks sensitive identifiers,
+  supports statement replacement and deletion, never requests PIN/OTP.
+- Frontend Visualization (UpiInsights.tsx): Displays 6 KPI cards (Total Valid
+  Transactions, Total Money Received, Total Money Spent, Average Transaction
+  Amount, Average Transactions Per Month, Net Cash Flow) and 4 interactive
+  Recharts visualizations (Monthly Received vs Spent, Monthly Transaction
+  Activity, Monthly Net Cash Flow, Credit vs Debit Comparison).
+================================================================================

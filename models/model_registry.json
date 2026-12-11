@@ -1,0 +1,792 @@
+[
+  {
+    "version": "xgb-centralized-v2",
+    "algorithm": "centralized_xgboost",
+    "status": "CHAMPION",
+    "preprocessor_hash": "025cca8e7dbb4ecb",
+    "holdout_hash": "a65cb559af06ce6b",
+    "model_path": "backend/models/xgb_centralized.joblib",
+    "metrics": {
+      "pr_auc": 0.616891,
+      "roc_auc": 0.899807,
+      "precision": 0.534161,
+      "recall": 0.688,
+      "f1": 0.601399,
+      "balanced_accuracy": 0.801143,
+      "target_precision": 0.5,
+      "recall_at_target_precision": 0.712,
+      "brier_score_calibration": 0.071463,
+      "ece": 0.012475,
+      "log_loss": 0.239622,
+      "confusion_matrix": [
+        [
+          3200,
+          300
+        ],
+        [
+          156,
+          344
+        ]
+      ],
+      "decision_threshold": 0.31424710154533386,
+      "threshold_strategy": "precision_floor",
+      "threshold_rule_applied": "max_recall_subject_to_precision>=0.50",
+      "informational": {
+        "accuracy": 0.886,
+        "positive_rate": 0.125,
+        "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.88654,
+          0.91324
+        ],
+        "pr_auc": [
+          0.58245,
+          0.66072
+        ],
+        "precision": [
+          0.5,
+          0.5682
+        ],
+        "recall": [
+          0.64374,
+          0.72814
+        ],
+        "f1": [
+          0.57168,
+          0.6314
+        ],
+        "balanced_accuracy": [
+          0.77963,
+          0.82043
+        ],
+        "recall_at_target_precision": [
+          0.6635,
+          0.76553
+        ],
+        "brier_score": [
+          0.0663,
+          0.07697
+        ],
+        "ece": [
+          0.01027,
+          0.02273
+        ]
+      },
+      "model_version": "xgb-centralized-v2",
+      "data_source": "synthetic",
+      "is_synthetic_dataset": true,
+      "training_run_id": "run_1796554450_a657f6",
+      "training_status": "succeeded",
+      "training_started_at": "2026-12-06T10:54:10Z",
+      "training_completed_at": "2026-12-06T10:54:21Z",
+      "training_duration_seconds": 11.38,
+      "timestamp_source": "persisted_training_run",
+      "splits": {
+        "n_train_fit": 9600,
+        "n_early_stop": 2400,
+        "n_calibration": 2400,
+        "n_threshold": 1600,
+        "n_eval_holdout": 4000
+      },
+      "target_rate_train": 0.125,
+      "target_rate_test": 0.125,
+      "tuning": {
+        "method": "StratifiedKFold_5_RandomizedSearchCV",
+        "scoring": "average_precision",
+        "cv_best_pr_auc": 0.630831,
+        "best_params": {
+          "max_depth": 3,
+          "learning_rate": 0.04,
+          "subsample": 0.8,
+          "colsample_bytree": 0.75,
+          "min_child_weight": 10,
+          "gamma": 0.1,
+          "reg_alpha": 0.05,
+          "reg_lambda": 3.0
+        }
+      },
+      "best_iteration": 277,
+      "preprocessor_hash": "025cca8e7dbb4ecb",
+      "baselines": {
+        "majority_class": {
+          "pr_auc": 0.125,
+          "roc_auc": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "balanced_accuracy": 0.5,
+          "target_precision": 0.5,
+          "recall_at_target_precision": 0.0,
+          "brier_score_calibration": 0.109375,
+          "ece": 0.0,
+          "log_loss": 0.37677,
+          "confusion_matrix": [
+            [
+              3500,
+              0
+            ],
+            [
+              500,
+              0
+            ]
+          ],
+          "decision_threshold": 1.0,
+          "threshold_strategy": "majority_class",
+          "threshold_rule_applied": "predict_majority_negative_class",
+          "informational": {
+            "accuracy": 0.875,
+            "positive_rate": 0.125,
+            "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+          },
+          "confidence_intervals_95": {
+            "roc_auc": [
+              0.5,
+              0.5
+            ],
+            "pr_auc": [
+              0.11549,
+              0.137
+            ],
+            "precision": [
+              0.0,
+              0.0
+            ],
+            "recall": [
+              0.0,
+              0.0
+            ],
+            "f1": [
+              0.0,
+              0.0
+            ],
+            "balanced_accuracy": [
+              0.5,
+              0.5
+            ],
+            "recall_at_target_precision": [
+              0.0,
+              0.0
+            ],
+            "brier_score": [
+              0.10224,
+              0.11837
+            ],
+            "ece": [
+              0.00024,
+              0.01201
+            ]
+          }
+        },
+        "logistic_regression": {
+          "pr_auc": 0.634228,
+          "roc_auc": 0.908195,
+          "precision": 0.497902,
+          "recall": 0.712,
+          "f1": 0.586008,
+          "balanced_accuracy": 0.804714,
+          "target_precision": 0.5,
+          "recall_at_target_precision": 0.706,
+          "brier_score_calibration": 0.123895,
+          "ece": 0.175429,
+          "log_loss": 0.387512,
+          "confusion_matrix": [
+            [
+              3141,
+              359
+            ],
+            [
+              144,
+              356
+            ]
+          ],
+          "decision_threshold": 0.6886258959101498,
+          "threshold_strategy": "precision_floor",
+          "threshold_rule_applied": "max_recall_subject_to_precision>=0.50",
+          "informational": {
+            "accuracy": 0.87425,
+            "positive_rate": 0.125,
+            "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+          },
+          "confidence_intervals_95": {
+            "roc_auc": [
+              0.89617,
+              0.91838
+            ],
+            "pr_auc": [
+              0.59239,
+              0.67716
+            ],
+            "precision": [
+              0.46298,
+              0.53098
+            ],
+            "recall": [
+              0.67266,
+              0.75154
+            ],
+            "f1": [
+              0.55382,
+              0.61738
+            ],
+            "balanced_accuracy": [
+              0.78409,
+              0.82164
+            ],
+            "recall_at_target_precision": [
+              0.63909,
+              0.78511
+            ],
+            "brier_score": [
+              0.11688,
+              0.13029
+            ],
+            "ece": [
+              0.16571,
+              0.18393
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "brier_score": 0.07146,
+        "expected_calibration_error": 0.01248,
+        "calibration_status": "well_calibrated",
+        "reliability_curve": [
+          {
+            "bin": 1,
+            "predicted_probability": 0.0239,
+            "observed_frequency": 0.0273
+          },
+          {
+            "bin": 2,
+            "predicted_probability": 0.1423,
+            "observed_frequency": 0.1414
+          },
+          {
+            "bin": 3,
+            "predicted_probability": 0.2456,
+            "observed_frequency": 0.178
+          },
+          {
+            "bin": 4,
+            "predicted_probability": 0.3491,
+            "observed_frequency": 0.3224
+          },
+          {
+            "bin": 5,
+            "predicted_probability": 0.4497,
+            "observed_frequency": 0.4275
+          },
+          {
+            "bin": 6,
+            "predicted_probability": 0.5472,
+            "observed_frequency": 0.5252
+          },
+          {
+            "bin": 7,
+            "predicted_probability": 0.6476,
+            "observed_frequency": 0.6135
+          },
+          {
+            "bin": 8,
+            "predicted_probability": 0.7293,
+            "observed_frequency": 0.8734
+          }
+        ]
+      },
+      "drift_status": "STABLE",
+      "fairness": {
+        "group_attribute": "CODE_GENDER",
+        "group_metrics": {
+          "F": {
+            "n": 2671,
+            "approval_rate": 0.839,
+            "approval_rate_ci_95": [
+              0.8244,
+              0.8551
+            ],
+            "true_positive_rate": 0.7108,
+            "false_positive_rate": 0.0848
+          },
+          "M": {
+            "n": 1329,
+            "approval_rate": 0.839,
+            "approval_rate_ci_95": [
+              0.8186,
+              0.8585
+            ],
+            "true_positive_rate": 0.6457,
+            "false_positive_rate": 0.0875
+          }
+        },
+        "demographic_parity_difference": 0.0,
+        "equal_opportunity_difference": 0.0651,
+        "false_positive_rate_difference": 0.0027,
+        "disclaimer": "Auditing report based on empirical holdout predictions. Does not constitute legal certification or regulatory compliance.",
+        "note": "Diagnostic only: empirical disparity metrics computed on held-out data. This report does not certify or warrant fairness for legal or regulatory purposes."
+      },
+      "environment": {
+        "xgboost_version": "2.1.1",
+        "sklearn_version": "1.5.1"
+      },
+      "disclaimer": "SYNTHETIC DATASET PROTOTYPE \u2014 performance on synthetic data must NOT be interpreted as real-world lending performance."
+    },
+    "created_at": "2026-12-06T10:54:21Z",
+    "promoted_at": "2026-12-06T10:54:21Z"
+  },
+  {
+    "version": "fedavg-fedrun_17963",
+    "algorithm": "federated_logistic_regression",
+    "status": "CHALLENGER",
+    "preprocessor_hash": "025cca8e7dbb4ecb",
+    "holdout_hash": "a65cb559af06ce6b",
+    "model_path": "models/federated_global_model.npz",
+    "metrics": {
+      "pr_auc": 0.250801,
+      "roc_auc": 0.657307,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "balanced_accuracy": 0.5,
+      "target_precision": 0.5,
+      "recall_at_target_precision": 0.062,
+      "brier_score_calibration": 0.107581,
+      "ece": 0.040677,
+      "log_loss": 0.369998,
+      "confusion_matrix": [
+        [
+          3500,
+          0
+        ],
+        [
+          500,
+          0
+        ]
+      ],
+      "decision_threshold": 0.1861048282230784,
+      "threshold_strategy": "precision_floor",
+      "threshold_rule_applied": "fallback_max_f1(target_precision=0.50_unmet)",
+      "informational": {
+        "accuracy": 0.875,
+        "positive_rate": 0.125,
+        "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.63342,
+          0.68517
+        ],
+        "pr_auc": [
+          0.21842,
+          0.29332
+        ],
+        "precision": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0
+        ],
+        "f1": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "recall_at_target_precision": [
+          0.0282,
+          0.12708
+        ],
+        "brier_score": [
+          0.09984,
+          0.11718
+        ],
+        "ece": [
+          0.03113,
+          0.05284
+        ]
+      },
+      "differential_privacy": {
+        "epsilon": 2.2185,
+        "delta": 1e-05,
+        "optimal_rdp_order": 12.0,
+        "is_private": true,
+        "rounds_accounted": 2,
+        "noise_multiplier": 3.2,
+        "accountant": "RDP_Moments_Accountant",
+        "status": "(2.22, 1e-05)-DP (RDP)"
+      },
+      "model_family": "logistic_regression",
+      "best_round": 2
+    },
+    "created_at": "2026-12-04T06:31:50Z",
+    "promoted_at": null
+  },
+  {
+    "version": "fedgbdt-fedrun_17963",
+    "algorithm": "federated_federated_gbdt",
+    "status": "CHALLENGER",
+    "preprocessor_hash": "025cca8e7dbb4ecb",
+    "holdout_hash": "a65cb559af06ce6b",
+    "model_path": "models/federated_global_gbdt.json",
+    "metrics": {
+      "pr_auc": 0.492971,
+      "roc_auc": 0.857894,
+      "precision": 0.427169,
+      "recall": 0.522,
+      "f1": 0.469847,
+      "balanced_accuracy": 0.711,
+      "target_precision": 0.5,
+      "recall_at_target_precision": 0.436,
+      "brier_score_calibration": 0.095602,
+      "ece": 0.056812,
+      "log_loss": 0.311251,
+      "confusion_matrix": [
+        [
+          3150,
+          350
+        ],
+        [
+          239,
+          261
+        ]
+      ],
+      "decision_threshold": 0.1475569925301044,
+      "threshold_strategy": "precision_floor",
+      "threshold_rule_applied": "max_recall_subject_to_precision>=0.50",
+      "informational": {
+        "accuracy": 0.85275,
+        "positive_rate": 0.125,
+        "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.84183,
+          0.8726
+        ],
+        "pr_auc": [
+          0.45763,
+          0.53676
+        ],
+        "precision": [
+          0.38907,
+          0.46894
+        ],
+        "recall": [
+          0.47772,
+          0.56239
+        ],
+        "f1": [
+          0.43629,
+          0.50436
+        ],
+        "balanced_accuracy": [
+          0.68885,
+          0.73185
+        ],
+        "recall_at_target_precision": [
+          0.37306,
+          0.52583
+        ],
+        "brier_score": [
+          0.08856,
+          0.10407
+        ],
+        "ece": [
+          0.04682,
+          0.06479
+        ]
+      },
+      "differential_privacy": {
+        "epsilon": null,
+        "delta": null,
+        "is_private": false,
+        "rounds_accounted": 2,
+        "accountant": "None (GBDT tree ensemble)",
+        "status": "No formal DP noise applied to tree structures"
+      },
+      "model_family": "federated_gbdt",
+      "best_round": 2
+    },
+    "created_at": "2026-12-04T06:21:50Z",
+    "promoted_at": null
+  },
+  {
+    "version": "fedavg-fedrun_17964",
+    "algorithm": "federated_logistic_regression",
+    "status": "CHALLENGER",
+    "preprocessor_hash": "025cca8e7dbb4ecb",
+    "holdout_hash": "a65cb559af06ce6b",
+    "model_path": "models/federated_global_model.npz",
+    "metrics": {
+      "pr_auc": 0.326233,
+      "roc_auc": 0.720216,
+      "precision": 0.397213,
+      "recall": 0.228,
+      "f1": 0.289708,
+      "balanced_accuracy": 0.589286,
+      "target_precision": 0.5,
+      "recall_at_target_precision": 0.168,
+      "brier_score_calibration": 0.10296,
+      "ece": 0.039184,
+      "log_loss": 0.351169,
+      "confusion_matrix": [
+        [
+          3327,
+          173
+        ],
+        [
+          386,
+          114
+        ]
+      ],
+      "decision_threshold": 0.2098915010003251,
+      "threshold_strategy": "precision_floor",
+      "threshold_rule_applied": "max_recall_subject_to_precision>=0.50",
+      "informational": {
+        "accuracy": 0.86025,
+        "positive_rate": 0.125,
+        "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.69395,
+          0.74934
+        ],
+        "pr_auc": [
+          0.28843,
+          0.3691
+        ],
+        "precision": [
+          0.3408,
+          0.45891
+        ],
+        "recall": [
+          0.18843,
+          0.26688
+        ],
+        "f1": [
+          0.24406,
+          0.33087
+        ],
+        "balanced_accuracy": [
+          0.56889,
+          0.60975
+        ],
+        "recall_at_target_precision": [
+          0.09868,
+          0.22648
+        ],
+        "brier_score": [
+          0.09542,
+          0.11177
+        ],
+        "ece": [
+          0.03006,
+          0.05096
+        ]
+      },
+      "differential_privacy": {
+        "epsilon": 2.2185,
+        "delta": 1e-05,
+        "optimal_rdp_order": 12.0,
+        "is_private": true,
+        "rounds_accounted": 2,
+        "noise_multiplier": 3.2,
+        "accountant": "RDP_Moments_Accountant",
+        "status": "(2.22, 1e-05)-DP (RDP)"
+      },
+      "model_family": "logistic_regression",
+      "best_round": 1
+    },
+    "created_at": "2026-12-05T06:35:50Z",
+    "promoted_at": null
+  },
+  {
+    "version": "fedavg-fedrun_17965",
+    "algorithm": "federated_logistic_regression",
+    "status": "CHALLENGER",
+    "preprocessor_hash": "025cca8e7dbb4ecb",
+    "holdout_hash": "a65cb559af06ce6b",
+    "model_path": "backend/models/federated_global_model.npz",
+    "metrics": {
+      "pr_auc": 0.14596,
+      "roc_auc": 0.558377,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "balanced_accuracy": 0.5,
+      "target_precision": 0.5,
+      "recall_at_target_precision": 0.0,
+      "brier_score_calibration": 0.110604,
+      "ece": 0.040344,
+      "log_loss": 0.383942,
+      "confusion_matrix": [
+        [
+          3500,
+          0
+        ],
+        [
+          500,
+          0
+        ]
+      ],
+      "decision_threshold": 0.15536428880868364,
+      "threshold_strategy": "precision_floor",
+      "threshold_rule_applied": "fallback_max_f1(target_precision=0.50_unmet)",
+      "informational": {
+        "accuracy": 0.875,
+        "positive_rate": 0.125,
+        "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.53369,
+          0.58207
+        ],
+        "pr_auc": [
+          0.13125,
+          0.16655
+        ],
+        "precision": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0
+        ],
+        "f1": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "recall_at_target_precision": [
+          0.0,
+          0.006
+        ],
+        "brier_score": [
+          0.10282,
+          0.12069
+        ],
+        "ece": [
+          0.03078,
+          0.05229
+        ]
+      },
+      "differential_privacy": {
+        "epsilon": 2.7441,
+        "delta": 1e-05,
+        "optimal_rdp_order": 10.0,
+        "is_private": true,
+        "rounds_accounted": 3,
+        "noise_multiplier": 3.2,
+        "accountant": "RDP_Moments_Accountant",
+        "status": "(2.74, 1e-05)-DP (RDP)"
+      },
+      "model_family": "logistic_regression",
+      "best_round": 1
+    },
+    "created_at": "2026-12-06T10:54:27Z",
+    "promoted_at": null
+  },
+  {
+    "version": "fedavg-fedrun_17969",
+    "algorithm": "federated_logistic_regression",
+    "status": "CHALLENGER",
+    "preprocessor_hash": "025cca8e7dbb4ecb",
+    "holdout_hash": "a65cb559af06ce6b",
+    "model_path": "backend/models/federated_global_model.npz",
+    "metrics": {
+      "pr_auc": 0.192749,
+      "roc_auc": 0.603189,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "balanced_accuracy": 0.5,
+      "target_precision": 0.5,
+      "recall_at_target_precision": 0.0,
+      "brier_score_calibration": 0.109949,
+      "ece": 0.041175,
+      "log_loss": 0.380363,
+      "confusion_matrix": [
+        [
+          3500,
+          0
+        ],
+        [
+          500,
+          0
+        ]
+      ],
+      "decision_threshold": 0.1658505993316808,
+      "threshold_strategy": "precision_floor",
+      "threshold_rule_applied": "fallback_max_f1(target_precision=0.50_unmet)",
+      "informational": {
+        "accuracy": 0.875,
+        "positive_rate": 0.125,
+        "note": "Raw accuracy is informational only and excluded from optimization/promotion under class imbalance."
+      },
+      "confidence_intervals_95": {
+        "roc_auc": [
+          0.57761,
+          0.63311
+        ],
+        "pr_auc": [
+          0.16808,
+          0.22472
+        ],
+        "precision": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0
+        ],
+        "f1": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.5,
+          0.5
+        ],
+        "recall_at_target_precision": [
+          0.0,
+          0.03041
+        ],
+        "brier_score": [
+          0.10219,
+          0.1197
+        ],
+        "ece": [
+          0.03178,
+          0.05306
+        ]
+      },
+      "differential_privacy": {
+        "epsilon": 2.7441,
+        "delta": 1e-05,
+        "optimal_rdp_order": 10.0,
+        "is_private": true,
+        "rounds_accounted": 3,
+        "noise_multiplier": 3.2,
+        "accountant": "RDP_Moments_Accountant",
+        "status": "(2.74, 1e-05)-DP (RDP)"
+      },
+      "model_family": "logistic_regression",
+      "best_round": 3
+    },
+    "created_at": "2026-12-10T18:35:15Z",
+    "promoted_at": null
+  }
+]

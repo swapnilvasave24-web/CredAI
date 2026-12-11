@@ -1,0 +1,27 @@
+{
+  "version": "inst-2-log-20261211050007834633",
+  "institution_id": 2,
+  "algorithm": "logistic_regression",
+  "sample_count": 2884,
+  "metrics": {
+    "accuracy": 0.8019,
+    "precision": 0.1911,
+    "recall": 0.6522,
+    "f1": 0.2956,
+    "roc_auc": 0.8417,
+    "pr_auc": 0.3472,
+    "brier_score": 0.1403,
+    "confusion_matrix": [
+      [
+        549,
+        127
+      ],
+      [
+        16,
+        30
+      ]
+    ]
+  },
+  "eligible_for_federation": true,
+  "created_at": "20261211050007834633"
+}
