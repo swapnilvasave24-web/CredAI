@@ -230,7 +230,7 @@ def parse_upi_pdf(pdf_bytes: bytes, filename: str = "statement.pdf") -> Dict[str
         if txn_id_m:
             txn_id = txn_id_m.group(1)
         else:
-            digest = hashlib.sha1(f"{tx_date.isoformat()}|{desc[:60]}|{amount}|{tx_type}".encode()).hexdigest()[:12]
+            digest = hashlib.sha256(f"{tx_date.isoformat()}|{desc[:60]}|{amount}|{tx_type}".encode()).hexdigest()[:12]
             txn_id = f"GPAY-{digest}"
 
         if txn_id in seen_ids:
