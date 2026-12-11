@@ -66,6 +66,20 @@ def test_duplicate_txn_id_and_unrecognized_records():
     assert any("duplicate" in w.lower() for w in res["warnings"])
 
 
+def test_generated_transaction_id_is_deterministic():
+    pdf = _make_pdf([[
+        "Google Pay Transaction Statement",
+        "12 Oct 2026 10:00 AM Paid to Cafe Coffee Rs. 500.00",
+    ]])
+
+    first = parse_upi_pdf(pdf, filename="gpay_oct.pdf")["transactions"][0]["id"]
+    second = parse_upi_pdf(pdf, filename="gpay_oct.pdf")["transactions"][0]["id"]
+
+    assert first == second
+    assert first.startswith("GPAY-")
+    assert len(first) == len("GPAY-") + 12
+
+
 def test_rejects_non_gpay_and_scanned_pdf():
     non_gpay = _make_pdf([["Generic Bank Account Statement", "01 Nov 2026 Opening Balance 5000"]])
     with pytest.raises(ValueError, match="Only Google Pay"):
